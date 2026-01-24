@@ -1,0 +1,1978 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Notebook Diff</title>
+        <style>
+            * { box-sizing: border-box; }
+            body { 
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                margin: 0; 
+                background: #f5f5f5;
+            }
+            .container { 
+                display: flex; 
+                height: 100vh;
+            }
+            .notebook {
+                flex: 1;
+                overflow-y: auto;
+                padding: 20px;
+                background: white;
+                border-right: 1px solid #ddd;
+            }
+            .notebook:last-child {
+                border-right: none;
+            }
+            .notebook h1 {
+                position: sticky;
+                top: 0;
+                background: white;
+                z-index: 10;
+                font-size: 14px;
+                padding: 10px;
+                margin: 0 0 20px 0;
+                border-bottom: 2px solid #007acc;
+                font-weight: bold;
+            }
+            .cell {
+                margin-bottom: 20px;
+                padding: 15px;
+                border-left: 4px solid #ccc;
+                background: #fafafa;
+            }
+            .cell.added {
+                background: #d4edda;
+                border-left-color: #28a745;
+            }
+            .cell.removed {
+                background: #f8d7da;
+                border-left-color: #dc3545;
+            }
+            .cell.modified {
+                background: #fff3cd;
+                border-left-color: #ffc107;
+            }
+            .cell-header {
+                font-size: 11px;
+                color: #666;
+                margin-bottom: 8px;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+            .cell-source {
+                background: white;
+                padding: 10px;
+                border-radius: 3px;
+                font-family: 'Courier New', monospace;
+                font-size: 12px;
+                overflow-x: auto;
+                margin-bottom: 10px;
+                border: 1px solid #e0e0e0;
+            }
+            .cell-output {
+                background: white;
+                padding: 10px;
+                border-radius: 3px;
+                margin-top: 10px;
+                border: 1px solid #e0e0e0;
+            }
+            .markdown-content {
+                line-height: 1.6;
+            }
+            .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+                margin: 10px 0;
+            }
+            code {
+                background: #f4f4f4;
+                padding: 2px 4px;
+                border-radius: 3px;
+                font-family: monospace;
+            }
+            .output-stream {
+                background: #f0f0f0;
+                padding: 8px;
+                border-radius: 3px;
+                overflow-x: auto;
+            }
+            .output-error {
+                background: #ffcccc;
+                padding: 8px;
+                border-radius: 3px;
+                color: #cc0000;
+            }
+            .output-image {
+                max-width: 100%;
+                border-radius: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="notebook">
+                <h1>move_LOT_GeorgeBoole-UseLib_CHECK2DECIDE.ipynb</h1>
+    
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 0</div>
+                    <div class="markdown-content"><h1>Laws of Thought (by George Boole)</h1><br><br>- [xxx](https://docs.sympy.org/latest/modules/printing.html#module-sympy.printing.latex)<br>- [xx](https://docs.sympy.org/latest/_modules/sympy/core/symbol.html)<br>- [](https://docs.sympy.org/latest/modules/functions/index.html)<br>- [](https://brian2.readthedocs.io/en/2.0a/developer/guidelines/representation.html)<br>- [](https://www.w3schools.com/python/ref_string_format.asp)<br>- [](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/dirfields.html)<br>- [](https://realpython.com/python-string-formatting/)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 1</div>
+                    <div class="cell-source"><pre>%load_ext autoreload</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 2</div>
+                    <div class="cell-source"><pre>%autoreload 2</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 3</div>
+                    <div class="cell-source"><pre>import sympy</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 4</div>
+                    <div class="cell-source"><pre>sympy.init_printing(use_latex='mathjax')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 5</div>
+                    <div class="cell-source"><pre>from sympy.abc import x,y,z</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 6</div>
+                    <div class="cell-source"><pre>import LOTGB as LOT</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 7</div>
+                    <div class="cell-source"><pre>bs = 'q'
+LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(q₀, q₁, q₂, q₃)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 8</div>
+                    <div class="cell-source"><pre>LOT.BooleanSymbol._verbose=0</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 9</div>
+                    <div class="cell-source"><pre>X = LOT.BooleanSymbol('x',False)
+NX = LOT.BooleanSymbol('x',True)</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 10</div>
+                    <div class="cell-source"><pre>X.negated, NX.negated</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(False, True)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 11</div>
+                    <div class="cell-source"><pre>''.format?</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[1;31mSignature:[0m [0mformat[0m[1;33m([0m[0mvalue[0m[1;33m,[0m [0mformat_spec[0m[1;33m=[0m[1;34m''[0m[1;33m,[0m [1;33m/[0m[1;33m)[0m[1;33m[0m[1;33m[0m[0m
+[1;31mDocstring:[0m
+Return value.__format__(format_spec)
+
+format_spec defaults to the empty string.
+See the Format Specification Mini-Language section of help('FORMATTING') for
+details.
+[1;31mType:[0m      builtin_function_or_method
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 12</div>
+                    <div class="cell-source"><pre>''.format</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 13</div>
+                    <div class="cell-source"><pre>''.format</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text"><function str.format></pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 14</div>
+                    <div class="cell-source"><pre>r'\bar{{{SYM}}}'.format(SYM='QWE')</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">'\\bar{QWE}'</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 15</div>
+                    <div class="cell-source"><pre>#X.negated = False#</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 16</div>
+                    <div class="cell-source"><pre>X,NX</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(x₀, x₁)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 17</div>
+                    <div class="cell-source"><pre>X._repr_latex_(),NX._repr_latex_()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">('$x$', '\\bar{x}')</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 18</div>
+                    <div class="cell-source"><pre>#display?</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 19</div>
+                    <div class="cell-source"><pre>X*X</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 20</div>
+                    <div class="cell-source"><pre>(X*X).is_Mul</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">False</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 21</div>
+                    <div class="cell-source"><pre>print( sympy.srepr(X*X) )</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-stream">BooleanSymbol('x_0')
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 22</div>
+                    <div class="cell-source"><pre>True ^ True, False ^ False,True ^ False,False ^ True</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(False, False, True, True)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 23</div>
+                    <div class="cell-source"><pre>X**2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 24</div>
+                    <div class="cell-source"><pre>Q = (LOT.BooleanSymbol('z')+LOT.BooleanSymbol('w'))**2
+Q</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">         2
+(w₀ + z₀) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 25</div>
+                    <div class="cell-source"><pre>sympy.srepr(Q)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">"Pow(Add(BooleanSymbol('w_0'), BooleanSymbol('z_0')), Integer(2))"</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 26</div>
+                    <div class="cell-source"><pre>Qe = Q.expand()
+Qe</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">  2               2
+w₀  + 2⋅w₀⋅z₀ + z₀ </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 27</div>
+                    <div class="cell-source"><pre>sympy.powsimp(X*X)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 28</div>
+                    <div class="cell-source"><pre>Qe.args, Qe.func</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">((w_0**2, z_0**2, 2*w_0*z_0), sympy.core.add.Add)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 29</div>
+                    <div class="cell-source"><pre>Qe.atoms()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">{2, w₀, z₀}</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 30</div>
+                    <div class="cell-source"><pre>list(filter( lambda x : isinstance(x,LOT.BooleanSymbol), Qe.atoms()))</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[w₀, z₀]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 31</div>
+                    <div class="cell-source"><pre>list(map( lambda x : x._basename, _))</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">['w', 'z']</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 32</div>
+                    <div class="cell-source"><pre>Qe.combsimp()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">2⋅w₀⋅z₀ + w₀ + z₀</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 33</div>
+                    <div class="cell-source"><pre>Qe.is_Integer</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">False</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 34</div>
+                    <div class="cell-source"><pre>X</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 35</div>
+                    <div class="cell-source"><pre>print(X)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-stream">x
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 36</div>
+                    <div class="cell-source"><pre>Z, notZ = LOT.BooleanSymbol('x'), LOT.BooleanSymbol('x',True)</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 37</div>
+                    <div class="cell-source"><pre>Z,notZ</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(x₂, x₃)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 38</div>
+                    <div class="cell-source"><pre>LOT.BooleanSymbol._getSlotForBasename('x')</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">4</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 39</div>
+                    <div class="cell-source"><pre>#dir(X)</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 40</div>
+                    <div class="cell-source"><pre>expr1 = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('x')
+expr1</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 41</div>
+                    <div class="cell-source"><pre>X._getSlotForBasename('x'), LOT.BooleanSymbol._getSlotForBasename('x')</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(6, 6)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 42</div>
+                    <div class="cell-source"><pre>expr2 = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+expr2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-x₇ + x₆⋅y₀</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 43</div>
+                    <div class="cell-source"><pre>Y0 = LOT.BooleanSymbol('y',instance=0)
+Y0</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">y</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 44</div>
+                    <div class="cell-source"><pre>Y0._basename, Y0.name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">('y', 'y_0')</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 45</div>
+                    <div class="cell-source"><pre>expr2.has(Y0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">True</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 46</div>
+                    <div class="cell-source"><pre>expr2.args,expr2.args[1].args,expr2.args[1].args[1]</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">((-x₇, x₆⋅y₀), (x₆, y₀), y₀)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 47</div>
+                    <div class="cell-source"><pre>Y0InExpr = expr2.args[1].args[1]
+Y0InExpr</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">y</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 48</div>
+                    <div class="cell-source"><pre>Y0InExpr==Y0</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">True</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 49</div>
+                    <div class="cell-source"><pre>Y0InExpr._basename,Y0InExpr.name,Y0._basename,Y0.name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">('y', 'y_0', 'y', 'y_0')</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 50</div>
+                    <div class="cell-source"><pre>sol = sympy.solve(expr2,Y0)
+sol</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">⎡x₇⎤
+⎢──⎥
+⎣x₆⎦</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 51</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(sol[0], [LOT.BooleanSymbol('x')])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(nan, [1 - x₈, x₈], [nan, 1])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 52</div>
+                    <div class="cell-source"><pre>LOT.BooleanSubs(sol[0],'x',0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">nan</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 53</div>
+                    <div class="cell-source"><pre>sol[0].subs({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0})</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x₇
+──
+x₆</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 54</div>
+                    <div class="cell-source"><pre>sol[0].subs({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0},simultaneous=True)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x₇
+──
+x₆</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 55</div>
+                    <div class="cell-source"><pre>sol[0].xreplace({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0})</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x₇
+──
+x₆</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 56</div>
+                    <div class="cell-source"><pre>fraction = x/y
+fraction</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x
+─
+y</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 57</div>
+                    <div class="cell-source"><pre>fraction.subs({x:0,y:0}),fraction.subs({y:0,x:0})</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(0, 0)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 58</div>
+                    <div class="cell-source"><pre>(1/x).subs({x: 0})</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">zoo</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 59</div>
+                    <div class="cell-source"><pre>(x/y).xreplace({x:0,y:0})</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">nan</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 60</div>
+                    <div class="cell-source"><pre>(x/y).subs({x:0,y:0},simultaneous=True)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">nan</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 61</div>
+                    <div class="cell-source"><pre>(x/y).subs({x:0,y:0}), (x/x).subs({x:0}),sympy.Rational(0)/ sympy.Rational(0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(0, 1, nan)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 62</div>
+                    <div class="cell-source"><pre>expr2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-x₇ + x₆⋅y₀</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 63</div>
+                    <div class="cell-source"><pre>Y0.asIs()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">y</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 64</div>
+                    <div class="cell-source"><pre>expr2.replace(lambda s : LOT.BooleanClassSelector(s,'x'), lambda s : s.asIs())</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">y₀⋅x - x</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 65</div>
+                    <div class="cell-source"><pre>sol[0].replace(lambda s : LOT.BooleanClassSelector(s,'x'), lambda s : s.asIs())</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">1</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 66</div>
+                    <div class="markdown-content"><h1>Applications</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 67</div>
+                    <div class="markdown-content"><h1>Ex.2 pp. 106-...</h1><br><br><br>Ex. 2. — Let us resume the symbolical expression of the definition of wealth employed in Chap, VII., viz.,<br><br>            w = st {p + r (l − p)} ,<br>            <br>wherein, as before,<br><br>            w = wealth,<br>            s = things limited in supply,<br>            t = things transferable,<br>            p = things productive of pleasure,<br>            r = things preventive of pain;<br>            <br>and suppose it required to determine hence the relation of things transferable and productive of pleasure, to the other elements of the definition, viz., wealth, things limited in supply, and things preventive of pain.</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 68</div>
+                    <div class="cell-source"><pre>_sym = lambda x : LOT.BooleanSymbol(x, negate=False)
+_negsym = lambda x : LOT.BooleanSymbol(x, negate=True)</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 69</div>
+                    <div class="cell-source"><pre>P = lambda : _sym('p')
+R = lambda : _sym('r')
+S = lambda : _sym('s')
+T = lambda : _sym('t')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 70</div>
+                    <div class="cell-source"><pre>W = lambda : _sym('w')
+Y = lambda : _sym('y')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 71</div>
+                    <div class="cell-source"><pre>W()-S()*T()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-s₂⋅t₃ + w₃</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 72</div>
+                    <div class="cell-source"><pre>#eq1 = W() - ( S()*T()*(P()+R()*(1-P())) )
+eq1 = W() - ( S()*T()*(P()+R()*_negsym('p')) )
+eq2 = Y() - T()*P()
+eq1,eq2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(-s₄⋅t₆⋅(p₆ + p₇⋅r₂) + w₅, -p₈⋅t₇ + y₃)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 73</div>
+                    <div class="cell-source"><pre>eq3 = eq1**2+eq2**2
+eq3</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                             2
+(-p₈⋅t₇ + y₃)  + (-s₄⋅t₆⋅(p₆ + p₇⋅r₂) + w₅) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 74</div>
+                    <div class="cell-source"><pre>eq3.expand()</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">  2   2   2                2   2                     2   2   2   2            
+p₆ ⋅s₄ ⋅t₆  + 2⋅p₆⋅p₇⋅r₂⋅s₄ ⋅t₆  - 2⋅p₆⋅s₄⋅t₆⋅w₅ + p₇ ⋅r₂ ⋅s₄ ⋅t₆  - 2⋅p₇⋅r₂⋅s
+
+            2   2                  2     2
+₄⋅t₆⋅w₅ + p₈ ⋅t₇  - 2⋅p₈⋅t₇⋅y₃ + w₅  + y₃ </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 75</div>
+                    <div class="cell-source"><pre>eq3_ = eq3.expand().combsimp()
+eq3_</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">2⋅p₆⋅p₇⋅r₂⋅s₄⋅t₆ - 2⋅p₆⋅s₄⋅t₆⋅w₅ + p₆⋅s₄⋅t₆ - 2⋅p₇⋅r₂⋅s₄⋅t₆⋅w₅ + p₇⋅r₂⋅s₄⋅t₆ -
+ 2⋅p₈⋅t₇⋅y₃ + p₈⋅t₇ + w₅ + y₃</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 76</div>
+                    <div class="cell-source"><pre>eq1Sqr = eq1**2
+eq1Sqr</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">                                2
+(-s₁⋅t₁⋅(p₀ + r₀⋅(1 - p₁)) + w₂) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 77</div>
+                    <div class="cell-source"><pre>eq1Sqr_ = eq1Sqr.expand().combsimp()
+eq1Sqr_</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-2⋅p₀⋅p₁⋅r₀⋅s₁⋅t₁ + 2⋅p₁⋅r₀⋅s₁⋅t₁⋅w₂ - p₁⋅r₀⋅s₁⋅t₁ + 2⋅p₀⋅r₀⋅s₁⋅t₁ - 2⋅p₀⋅s₁⋅t
+₁⋅w₂ + p₀⋅s₁⋅t₁ - 2⋅r₀⋅s₁⋅t₁⋅w₂ + r₀⋅s₁⋅t₁ + w₂</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 78</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(eq3_, [T(),P()])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(p₃⋅t₃⋅(-2⋅s₁⋅w₂ + s₁ + w₂ - y₁ + 1) + p₃⋅(1 - t₃)⋅(w₂ + y₁) + t₃⋅(1 - p₃)⋅(-2
+⋅r₀⋅s₁⋅w₂ + r₀⋅s₁ + w₂ + y₁) + (1 - p₃)⋅(1 - t₃)⋅(w₂ + y₁), [(1 - p₃)⋅(1 - t₃)
+, p₃⋅(1 - t₃), t₃⋅(1 - p₃), p₃⋅t₃], [w₂ + y₁, w₂ + y₁, -2⋅r₀⋅s₁⋅w₂ + r₀⋅s₁ + w
+₂ + y₁, -2⋅s₁⋅w₂ + s₁ + w₂ - y₁ + 1])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 79</div>
+                    <div class="markdown-content">---<br><br>``<code><br>(w + s − 2ws + 1 − y) t p <br>(w + sr − 2wsr + y)   t (1 − p) <br>(w + y)               (1 − t) p <br>(w + y)               (1 − t) (1 − p)<br></code>``<br><br>---<br></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 80</div>
+                    <div class="cell-source"><pre>LOT.UnifySymbols(eq3,[S(),T()])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">                             2               2
+(w₂ - s⋅t⋅(p₀ + r₀⋅(1 - p₁)))  + (-p₂⋅t + y₁) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 81</div>
+                    <div class="cell-source"><pre>LOT.UnifySymbols(eq3,[P(),R(),S(),T(),Y(),W()],False)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">          2                             2
+(-p⋅t + y)  + (-s⋅t⋅(p + r⋅(1 - p)) + w) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 82</div>
+                    <div class="cell-source"><pre>eq3.replace(lambda x : LOT.BooleanClassSelector(x,'s'), lambda x : x.asIs())</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                                  2
+(-p₂⋅t₂ + y₁)  + (-t₁⋅s⋅(p₀ + r₀⋅(1 - p₁)) + w₂) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 83</div>
+                    <div class="markdown-content"><h2>Ex.2 pp.96-</h2><br><br> Let us take the following Propositions of Elementary Geometry:<br> <br>    1st. Similar figures consist of all whose corresponding angles are equal, and whose corresponding sides are proportional.<br>    2nd. Triangles whose corresponding angles are equal have their corresponding sides proportional, and vice versa.<br><br>To represent these premises, let us make<br><br>    s = similar.<br>    t = triangles.<br>    q = having corresponding angles equal.<br>    r = having corresponding sides proportional.<br>    <br>    <br>Then the premises are expressed by the following equations:<br><br>    s = q r<br>    t q = t r</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 84</div>
+                    <div class="cell-source"><pre>S = lambda : LOT.BooleanSymbol('s')
+Q = lambda : LOT.BooleanSymbol('q')
+R = lambda : LOT.BooleanSymbol('r')
+T = lambda : LOT.BooleanSymbol('t')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 85</div>
+                    <div class="cell-source"><pre>eq1 = S()-Q()*R()
+eq2 = T()*Q()-T()*R()
+eq1,eq2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(-q₄⋅r₂ + s₄, q₅⋅t₆ - r₃⋅t₇)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 86</div>
+                    <div class="cell-source"><pre>eq3 = eq1**2+eq2**2
+eq3</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                  2
+(-q₄⋅r₂ + s₄)  + (q₅⋅t₆ - r₃⋅t₇) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 87</div>
+                    <div class="cell-source"><pre>eq3_ = eq3.expand().combsimp()
+eq3_</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-2⋅q₄⋅r₂⋅s₄ + q₄⋅r₂ - 2⋅q₅⋅r₃⋅t₆⋅t₇ + q₅⋅t₆ + r₃⋅t₇ + s₄</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 88</div>
+                    <div class="cell-source"><pre>Ssol = sympy.solve( LOT.UnifySymbols(eq3_,[S()]), S().asIs())
+Ssol</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">⎡q₄⋅r₂ - 2⋅q₅⋅r₃⋅t₆⋅t₇ + q₅⋅t₆ + r₃⋅t₇⎤
+⎢─────────────────────────────────────⎥
+⎣             2⋅q₄⋅r₂ - 1             ⎦</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 89</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(1-Ssol[0], [Q(),T(),R()])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(2⋅q₆⋅t₈⋅(1 - r₄) + q₆⋅(1 - r₄)⋅(1 - t₈) + 2⋅r₄⋅t₈⋅(1 - q₆) + r₄⋅(1 - q₆)⋅(1 -
+ t₈) + t₈⋅(1 - q₆)⋅(1 - r₄) + (1 - q₆)⋅(1 - r₄)⋅(1 - t₈), [(1 - q₆)⋅(1 - r₄)⋅(
+1 - t₈), r₄⋅(1 - q₆)⋅(1 - t₈), t₈⋅(1 - q₆)⋅(1 - r₄), r₄⋅t₈⋅(1 - q₆), q₆⋅(1 - r
+₄)⋅(1 - t₈), q₆⋅r₄⋅(1 - t₈), q₆⋅t₈⋅(1 - r₄), q₆⋅r₄⋅t₈], [1, 1, 1, 2, 1, 0, 2, 
+0])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 90</div>
+                    <div class="markdown-content"><h2>Expansion (in constituents)</h2></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 91</div>
+                    <div class="cell-source"><pre>LOT.traverseNCube(2)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[[0, 0], [0, 1], [1, 0], [1, 1]]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 92</div>
+                    <div class="cell-source"><pre>LOT.BooleanSubs(eq3,'p',999)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                  2
+(-q₄⋅r₂ + s₄)  + (q₅⋅t₆ - r₃⋅t₇) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 93</div>
+                    <div class="cell-source"><pre>EXP,CON,FAC = LOT.BooleanExpansion(eq3, [T(),P()])</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 94</div>
+                    <div class="cell-source"><pre>EXP</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">       ⎛         2                2⎞                             2            
+p₆⋅t₁₀⋅⎝(q₅ - r₃)  + (-q₄⋅r₂ + s₄) ⎠ + p₆⋅(1 - t₁₀)⋅(-q₄⋅r₂ + s₄)  + t₁₀⋅(1 - 
+
+    ⎛         2                2⎞                                   2
+p₆)⋅⎝(q₅ - r₃)  + (-q₄⋅r₂ + s₄) ⎠ + (1 - p₆)⋅(1 - t₁₀)⋅(-q₄⋅r₂ + s₄) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 95</div>
+                    <div class="cell-source"><pre>CON</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[(1 - p₆)⋅(1 - t₁₀), p₆⋅(1 - t₁₀), t₁₀⋅(1 - p₆), p₆⋅t₁₀]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 96</div>
+                    <div class="cell-source"><pre>x.name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">'x'</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 97</div>
+                    <div class="cell-source"><pre>d = {type(sympy.Symbol):0, type(sympy.Function):0}</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 98</div>
+                    <div class="cell-source"><pre>#d.has_key(type(sympy.Symbol))
+type(sympy.Symbol) in d</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">True</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 99</div>
+                    <div class="cell-source"><pre>d['3'] = 3</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 100</div>
+                    <div class="cell-source"><pre>d</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">{sympy.core.assumptions.ManagedProperties: 0,
+ sympy.core.function.FunctionClass: 0,
+ '3': 3}</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 101</div>
+                    <div class="markdown-content"><h1>Immortals Example</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 102</div>
+                    <div class="cell-source"><pre>eq = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+eq</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">x₁₃⋅y₄ - x₁₄</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 103</div>
+                    <div class="cell-source"><pre>eq.args[1].args[1], eq.args[1].args[1].name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(y, 'y_4')</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 104</div>
+                    <div class="cell-source"><pre>sol = sympy.solve(eq, LOT.BooleanSymbol(y,instance=4))
+sol</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">⎡x₁₄⎤
+⎢───⎥
+⎣x₁₃⎦</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 105</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(sol[0],[LOT.BooleanSymbol('x')])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(nan, [1 - x₁₅, x₁₅], [nan, 1])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 106</div>
+                    <div class="cell-source"><pre>LOT.BooleanSubs(sol[0],LOT.BooleanSymbol('x'),0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">nan</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 107</div>
+                    <div class="cell-source"><pre>sympy.Rational(0,0),sympy.Rational(1,0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(nan, zoo)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 108</div>
+                    <div class="cell-source"><pre>sol[0].func, sol[0].args</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(sympy.core.mul.Mul, (1/x_13, x))</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 109</div>
+                    <div class="markdown-content"><h1>Satisfiability</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 110</div>
+                    <div class="markdown-content">http://0a.io/boolean-satisfiability-problem-or-sat-in-5-minutes/<br><br>Is $d∨(a∧b∧(c∨d∧¬a))$ satisfiable?</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 111</div>
+                    <div class="cell-source"><pre>S_ = LOT.BooleanSymbol</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 112</div>
+                    <div class="cell-source"><pre>expr = S_('d')+( S_('a')* S_('b')*( S_('c')+ S_('d')*(1- S_('a'))))
+expr</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">a₀⋅b₀⋅(c₀ + d₁⋅(1 - a₁)) + d₀</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 113</div>
+                    <div class="cell-source"><pre>exprSAT = expr-1
+exprSAT</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">a₀⋅b₀⋅(c₀ + d₁⋅(1 - a₁)) + d₀ - 1</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 114</div>
+                    <div class="cell-source"><pre>exprSAT_ex,exprSAT_con,exprSAT_fac = LOT.BooleanExpansion(exprSAT,[S_('a'),S_('b'),S_('c'),S_('d')],True)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-stream">[[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0], [0, 0, 1, 1], [0, 1, 0, 0], [0, 1, 0, 1], [0, 1, 1, 0], [0, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 1], [1, 0, 1, 0], [1, 0, 1, 1], [1, 1, 0, 0], [1, 1, 0, 1], [1, 1, 1, 0], [1, 1, 1, 1]]
+++++++++++++++++++++++++
+code :  [0, 0, 0, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: (1 - a_2)*(1 - b_1)*(1 - c_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [0, 0, 0, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: d_2*(1 - a_2)*(1 - b_1)*(1 - c_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [0, 0, 1, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: c_1*(1 - a_2)*(1 - b_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [0, 0, 1, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: c_1*d_2*(1 - a_2)*(1 - b_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [0, 1, 0, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 1, multiplying by  b
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: b_1*(1 - a_2)*(1 - c_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [0, 1, 0, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 1, multiplying by  b
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: b_1*d_2*(1 - a_2)*(1 - c_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [0, 1, 1, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 1, multiplying by  b
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: b_1*c_1*(1 - a_2)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [0, 1, 1, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 0, multiplying by  1 - a_2
+factor in loop : d_0 - 1
+code = 1, multiplying by  b
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: b_1*c_1*d_2*(1 - a_2)
+factor     : 0
+++++++++++++++++++++++++
+code :  [1, 0, 0, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: a_2*(1 - b_1)*(1 - c_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [1, 0, 0, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: a_2*d_2*(1 - b_1)*(1 - c_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [1, 0, 1, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: a_2*c_1*(1 - b_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [1, 0, 1, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 0, multiplying by  1 - b_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: a_2*c_1*d_2*(1 - b_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [1, 1, 0, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 1, multiplying by  b
+factor in loop : c_0 + d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 0, multiplying by  1 - d_2
+factor in loop : -1
+constituent: a_2*b_1*(1 - c_1)*(1 - d_2)
+factor     : -1
+++++++++++++++++++++++++
+code :  [1, 1, 0, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 1, multiplying by  b
+factor in loop : c_0 + d_0 - 1
+code = 0, multiplying by  1 - c_1
+factor in loop : d_0 - 1
+code = 1, multiplying by  d
+factor in loop : 0
+constituent: a_2*b_1*d_2*(1 - c_1)
+factor     : 0
+++++++++++++++++++++++++
+code :  [1, 1, 1, 0]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 1, multiplying by  b
+factor in loop : c_0 + d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d
+code = 0, multiplying by  1 - d_2
+factor in loop : 0
+constituent: a_2*b_1*c_1*(1 - d_2)
+factor     : 0
+++++++++++++++++++++++++
+code :  [1, 1, 1, 1]
+initial factor: a_0*b_0*(c_0 + d_1*(1 - a_1)) + d_0 - 1
+code = 1, multiplying by  a
+factor in loop : b_0*c_0 + d_0 - 1
+code = 1, multiplying by  b
+factor in loop : c_0 + d_0 - 1
+code = 1, multiplying by  c
+factor in loop : d
+code = 1, multiplying by  d
+factor in loop : 1
+constituent: a_2*b_1*c_1*d_2
+factor     : 1
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 115</div>
+                    <div class="cell-source"><pre>exprSAT_fac</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[-1, 0, -1, 0, -1, 0, -1, 0, -1, 0, -1, 0, -1, 0, 0, 1]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 116</div>
+                    <div class="cell-source"><pre>len(exprSAT_con),len(exprSAT_fac)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(16, 16)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 117</div>
+                    <div class="cell-source"><pre>exprSAT_con[1],exprSAT_con[3]
+</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(d₂⋅(1 - a₂)⋅(1 - b₁)⋅(1 - c₁), c₁⋅d₂⋅(1 - a₂)⋅(1 - b₁))</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 118</div>
+                    <div class="cell-source"><pre>exprSAT = (expr-1)**2
+exprSAT = exprSAT.expand().combsimp()
+exprSAT</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-2⋅a₀⋅a₁⋅b₀⋅c₀⋅d₁ - 2⋅a₀⋅a₁⋅b₀⋅d₀⋅d₁ + a₀⋅a₁⋅b₀⋅d₁ + 2⋅a₀⋅b₀⋅c₀⋅d₁ + 2⋅a₀⋅b₀⋅c
+₀⋅d₀ - a₀⋅b₀⋅c₀ + 2⋅a₀⋅b₀⋅d₀⋅d₁ - a₀⋅b₀⋅d₁ - d₀ + 1</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 119</div>
+                    <div class="cell-source"><pre>exprSAT_ex,exprSAT_con,exprSAT_fac = LOT.BooleanExpansion(exprSAT,[S_('a'),S_('b'),S_('c'),S_('d')])</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 120</div>
+                    <div class="cell-source"><pre>exprSAT_fac</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 121</div>
+                    <div class="cell-source"><pre>exprSAT_con[0],exprSAT_con[2]</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">((-a₆ + 1)⋅(-b₄ + 1)⋅(-c₄ + 1)⋅(-d₆ + 1), c₄⋅(-a₆ + 1)⋅(-b₄ + 1)⋅(-d₆ + 1))</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 122</div>
+                    <div class="cell-source"><pre>for i in range(len(exprSAT_fac)):
+    if exprSAT_fac[i]==0:
+        print "-"*25
+        print exprSAT_fac[i], "&lt;-&gt;", exprSAT_con[i]</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-stream">-------------------------
+0 <-> d_2*(-a_2 + 1)*(-b_1 + 1)*(-c_1 + 1)
+-------------------------
+0 <-> c_1*d_2*(-a_2 + 1)*(-b_1 + 1)
+-------------------------
+0 <-> b_1*d_2*(-a_2 + 1)*(-c_1 + 1)
+-------------------------
+0 <-> b_1*c_1*d_2*(-a_2 + 1)
+-------------------------
+0 <-> a_2*d_2*(-b_1 + 1)*(-c_1 + 1)
+-------------------------
+0 <-> a_2*c_1*d_2*(-b_1 + 1)
+-------------------------
+0 <-> a_2*b_1*d_2*(-c_1 + 1)
+-------------------------
+0 <-> a_2*b_1*c_1*(-d_2 + 1)
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 123</div>
+                    <div class="cell-source"><pre>for i in range(len(exprSAT_fac)):
+    if exprSAT_fac[i]&lt;&gt;0:
+        print "-"*25
+        print exprSAT_fac[i], "&lt;-&gt;", exprSAT_con[i]</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-stream">-------------------------
+-1 <-> (-a_2 + 1)*(-b_1 + 1)*(-c_1 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> c_1*(-a_2 + 1)*(-b_1 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> b_1*(-a_2 + 1)*(-c_1 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> b_1*c_1*(-a_2 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> a_2*(-b_1 + 1)*(-c_1 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> a_2*c_1*(-b_1 + 1)*(-d_2 + 1)
+-------------------------
+-1 <-> a_2*b_1*(-c_1 + 1)*(-d_2 + 1)
+-------------------------
+1 <-> a_2*b_1*c_1*d_2
+</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 124</div>
+                    <div class="markdown-content"><h1>References</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 125</div>
+                    <div class="markdown-content">- misc notes<br>    - [to python3](https://stackoverflow.com/questions/34803467/unexpected-exception-name-basestring-is-not-defined-when-invoking-ansible2)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 126</div>
+                    <div class="markdown-content">- about latex printing of objects<br>    - [web-01](https://www.asmeurer.com/sympy_doc/dev/modules/printing.html)<br>    - [web-02](https://afalaize.github.io/posts/170614_ulr_python/)<br>    - [web-03](http://matthewrocklin.com/blog/2019/07/04/html-repr)<br>    - [web-04](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/index.html)<br>    - [web-05](https://afalaize.github.io/pyphs/)<br>    - [xx](https://www.youtube.com/watch?v=ApWOpEeKYVE)    <br>    - [xx](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html)<br>    - [](https://ipython.org/ipython-doc/stable/config/integrating.html)<br>    https://ipython.readthedocs.io/en/stable/config/integrating.html<br>    https://www.youtube.com/watch?v=ApWOpEeKYVE<br>    http://jakevdp.github.io/blog/2013/12/19/a-d3-viewer-for-matplotlib/<br>    https://switowski.com/blog/str-vs-repr<br>    https://stackoverflow.com/questions/39116201/custom-printing-in-jupyter-notebook/39123380<br>    https://docs.sympy.org/latest/modules/printing.html<br>    xx https://zulko.wordpress.com/2012/04/15/symbolic-matrix-differentiation-with-sympy/<br>    xx https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html<br>    http://conference.scipy.org/proceedings/scipy2012/pdfs/geoffrey_poore.pdf<br>    xx https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html#latex-representations-with-sympy<br>    https://mech.fsv.cvut.cz/~stransky/en/software/latexexpr/examples/<br>    http://ctan.math.utah.edu/ctan/tex-archive/macros/latex/contrib/hybrid-latex/doc/hybrid.pdf<br>    https://docs.sympy.org/latest/tutorial/printing.html<br>    https://buildmedia.readthedocs.org/media/pdf/jupyter-notebook/master/jupyter-notebook.pdf<br>    https://stackoverflow.com/questions/44443270/use-latex-symbols-in-sympy-expressions<br>    xx https://dpb.bitbucket.io/python-decorators-for-object-oriented-method-behaviors.html<br>    https://cadabra.science/notebooks/ref_printing.html<br>    - https://doxdrum.wordpress.com/tag/sympy/<br>    <br>    https://stackoverflow.com/questions/28909747/how-do-i-configure-mathjax-for-ipython-notebooks<br>    https://github.com/sympy/sympy/wiki/Development-Tips<br>    https://tk-21st.github.io/notes-on-jupyter-jekyll/<br>    https://labs.quansight.org/blog/2019/04/whats-new-in-sympy-14/<br>    http://issuehub.io/?label[]=printing.latex<br>    [xx](https://matthiasbussonnier.com/posts/29-JupyterCon-DisplayProtocol.ipynb.html)<br>    [xx](https://www.stefaanlippens.net/jupyter-custom-d3-visualization.html)<br>        - https://github.com/soxofaan/jupyter-playground/tree/master/jupyter-custom-d3-visualization<br>    - https://ep2019.europython.eu/media/conference/slides/cBeHNyZ-wait-ipython-can-do-that.pdf<br>    - https://switowski.com/blog/ipython-extensions-guide<br>    -https://stackoverflow.com/questions/41897551/how-do-i-print-a-sympy-variable-with-its-name-in-an-ipython-notebook<br>    <br>- new vs init<br>    -https://stackoverflow.com/questions/4859129/python-and-python-c-api-new-versus-init<br>    - https://spyhce.com/blog/understanding-new-and-init<br>    - https://jfine-python-classes.readthedocs.io/en/latest/call-a-class.html<br>    - https://stackoverflow.com/questions/674304/why-is-init-always-called-after-new<br>    - https://stackoverflow.com/questions/48709140/is-it-possible-to-construct-symbols-in-sympy-that-anticommute<br>    - http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf<br>    -https://docs.sympy.org/latest/modules/core.html<br>    -https://mattpap.github.io/scipy-2011-tutorial/html/basics.html<br>    - https://stackoverflow.com/questions/46021227/possible-to-add-descriptions-to-symbols-in-sympy<br>    -http://www.cfm.brown.edu/people/dobrush/am33/SymPy/architecture.html<br>    -http://people.cs.uchicago.edu/~mrocklin/tempspace/sympystats.pdf<br>    <br>    https://mzucker.github.io/2018/04/11/sympy-case-studies-part-2-derivatives.html<br>    <br>- magics<br>    - https://ipython.readthedocs.io/en/stable/config/custommagics.html<br>    <br>- widgets<br>    -https://ipython-books.github.io/34-creating-custom-jupyter-notebook-widgets-in-python-html-and-javascript/<br>    - http://kazuar.github.io/jupyter-widget-tutorial/<br>    - http://www.xavierdupre.fr/app/jyquickhelper/helpsphinx/notebooks/custom_widget.html<br>    <br>- unrelated<br>    -https://pyvideo.org/pycon-italia-2018/bokeh-using-python-for-interactive-data-visualization.html<br>    -https://pyvideo.org/pydata-meetups/interactive-data-visualization-in-jupyter-notebook-using-bqplot.html<br>    - https://pyvideo.org/pycon-italia-2019/geospatial-analysis-with-python.html<br>    - https://pyvideo.org/euroscipy-2017/interactive-3d-visualization-in-jupyter-notebooks.html</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 127</div>
+                    <div class="markdown-content">- http://docs.sympy.org/latest/tutorial/manipulation.html<br>- https://stackoverflow.com/questions/40005073/disable-automatically-rationalizing-denominators-in-sympy<br>- [filtered substitution](http://docs.sympy.org/latest/modules/core.html)<br>- George Boole<br>    - [Gutenberg pdf](http://www.gutenberg.org/files/15114/15114-pdf.pdf?session_id=e54ff1934525ea0007f5c24c7bbeb6a730f3514d)<br>    - [Gutenberg Base](http://www.gutenberg.org/ebooks/15114)<br>- [decimal-to-bin-conversion](https://stackoverflow.com/questions/3528146/convert-decimal-to-binary-in-python)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 128</div>
+                    <div class="markdown-content">http://docs.sympy.org/latest/modules/core.html<br>https://peerj.com/articles/cs-103.pdf<br>http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.xreplace<br>http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.replace<br>http://docs.sympy.org/latest/tutorial/basic_operations.html<br>http://docs.sympy.org/latest/modules/core.html<br>https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching<br>https://stackoverflow.com/questions/13036336/set-of-all-possible-matches-in-sympy<br>https://arxiv.org/pdf/1710.00077.pdf<br>http://www.southampton.ac.uk/~feeg6002/lecturenotes/Lecture1_SymbolicMethods_Handout.pdf<br>https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/SymPy.html<br>https://trac.sagemath.org/ticket/22410<br>https://github.com/sympy/sympy/blob/master/sympy/core/rules.py<br>https://stackoverflow.com/questions/48754975/simplification-of-derivative-of-square-using-sympy<br>http://matthewrocklin.com/blog/work/2012/11/01/Unification<br>http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf<br>http://www.asmeurer.com/sympy_doc/dev-py3k/tutorial/tutorial.en.html</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 129</div>
+                    <div class="markdown-content">http://docs.sympy.org/latest/modules/core.html#module-sympy.core.assumptions<br>https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy<br>http://docs.sympy.org/latest/modules/parsing.html<br>https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy<br>http://legacy.python.org/dev/peps/pep-0465/<br>http://www.asmeurer.com/sympy_doc/dev-py3k/modules/printing.html<br>https://www.jonathangross.de/files/IPCS2017/sympy.pdf<br>http://docs.sympy.org/latest/modules/simplify/simplify.html<br>http://docs.sympy.org/latest/modules/index.html<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.singleton<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.expr<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.power<br>http://docs.sympy.org/latest/tutorial/gotchas.html<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.mul<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.add<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.containers<br>http://docs.sympy.org/latest/modules/core.html#module-sympy.core.exprtools<br>https://github.com/sympy/sympy/wiki/Automatic-Simplification<br>https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions<br>http://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution<br>https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy<br>http://docs.sympy.org/latest/tutorial/manipulation.html<br>https://github.com/sympy/sympy/wiki/Quick-examples<br>https://github.com/sympy/sympy/wiki/Tips<br>https://stackoverflow.com/questions/14264431/expanding-algebraic-powers-in-python-sympy</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 130</div>
+                    <div class="markdown-content">https://eli.thegreenplace.net/2009/06/12/safely-using-destructors-in-python<br>https://stackoverflow.com/questions/35539492/change-the-color-of-latex-output-in-ipython-jupyter<br>https://oneau.wordpress.com/2011/12/25/latex-sympy/<br>https://scaron.info/blog/solving-symbolic-equations-with-sympy.html<br>https://scaron.info/research/humanoids-2017-pajon.html<br>https://scaron.info/research/humanoids-2016.html<br>https://scaron.info/blog/cmake-can-use-a-local-boost.html<br>https://in.pycon.org/cfp/2017/proposals/computer-aided-algebra-system-cas-for-different-programming-languages-using-symengine-and-sympy~eXnob/<br>https://github.com/python-cas/python-cas<br>https://stackoverflow.com/questions/3501382/checking-whether-a-variable-is-an-integer-or-not<br>https://sourceforge.net/projects/reduce-algebra/<br>http://www.axiom-developer.org/axiom-website/videos.html<br>http://reduce-algebra.sourceforge.net/documentation.php<br>https://cadabra.science/tutorials.html<br>https://codecov.io/github/symengine/symengine?branch=master</div>
+                </div>
+        
+            </div>
+            <div class="notebook">
+                <h1>move_LOT_GeorgeBoole-UseLib.ipynb</h1>
+    
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 0</div>
+                    <div class="markdown-content"><h1>Laws of Thought (by George Boole)</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 1</div>
+                    <div class="cell-source"><pre>%load_ext autoreload</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 2</div>
+                    <div class="cell-source"><pre>%autoreload 2</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 3</div>
+                    <div class="cell-source"><pre>import sympy</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 4</div>
+                    <div class="cell-source"><pre>sympy.init_printing(use_latex='mathjax')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 5</div>
+                    <div class="cell-source"><pre>from sympy.abc import x,y,z</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 6</div>
+                    <div class="cell-source"><pre>import LOTGB as LOT</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 7</div>
+                    <div class="markdown-content"><h1>Basic Behaviour and Basic Simplification (development)</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 8</div>
+                    <div class="cell-source"><pre># create 4 instances of symbol
+bs = 'q'
+LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(q₄, q₅, q₆, q₇)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 9</div>
+                    <div class="markdown-content"><h1>Applications</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 10</div>
+                    <div class="markdown-content"><h2>Ex.2 pp.96-</h2><br><br> Let us take the following Propositions of Elementary Geometry:<br> <br>    1st. Similar figures consist of all whose corresponding angles are equal, and whose corresponding sides are proportional.<br>    2nd. Triangles whose corresponding angles are equal have their corresponding sides proportional, and vice versa.<br><br>To represent these premises, let us make<br><br>    s = similar.<br>    t = triangles.<br>    q = having corresponding angles equal.<br>    r = having corresponding sides proportional.<br>    <br>    <br>Then the premises are expressed by the following equations:<br><br>    s = q r<br>    t q = t r</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 11</div>
+                    <div class="cell-source"><pre>S = lambda : LOT.BooleanSymbol('s')
+Q = lambda : LOT.BooleanSymbol('q')
+R = lambda : LOT.BooleanSymbol('r')
+T = lambda : LOT.BooleanSymbol('t')</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 12</div>
+                    <div class="cell-source"><pre>eq1 = S()-Q()*R()
+eq2 = T()*Q()-T()*R()
+eq1,eq2</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(-q₀⋅r₃ + s₄, q₁⋅t₉ - r₄⋅t₁₀)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 13</div>
+                    <div class="cell-source"><pre>eq3 = eq1**2+eq2**2
+eq3</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                   2
+(-q₀⋅r₃ + s₄)  + (q₁⋅t₉ - r₄⋅t₁₀) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 14</div>
+                    <div class="cell-source"><pre>eq3_ = eq3.expand().combsimp()
+eq3_</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-2⋅q₁⋅r₄⋅t₁₀⋅t₉ + q₁⋅t₉ - 2⋅q₀⋅r₃⋅s₄ + q₀⋅r₃ + r₄⋅t₁₀ + s₄</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 15</div>
+                    <div class="cell-source"><pre>eq3_ = productSimplification(eq3_)
+eq3_</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-2⋅q₁⋅r₄⋅t₁₀ + q₁⋅t₉ - 2⋅q₀⋅r₃⋅s₄ + q₀⋅r₃ + r₄⋅t₁₀ + s₄</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 16</div>
+                    <div class="cell-source"><pre>Ssol = sympy.solve( LOT.UnifySymbols(eq3_,[S()]), S().asIs())
+Ssol</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">⎡-2⋅q₁⋅r₄⋅t₁₀ + q₁⋅t₉ + q₀⋅r₃ + r₄⋅t₁₀⎤
+⎢─────────────────────────────────────⎥
+⎣             2⋅q₀⋅r₃ - 1             ⎦</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 17</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(1-Ssol[0], [Q(),T(),R()])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(q₅⋅r₇⋅t₁₁ + q₃⋅r₆⋅t₁₂ + 2⋅q₆⋅r₅⋅t₁₁ + q₄⋅r₅⋅t₁₃ + q₂⋅r₈⋅t₁₄ + 2⋅q₂⋅r₉⋅t₁₁, [q
+₃⋅r₆⋅t₁₂, q₄⋅r₅⋅t₁₃, q₅⋅r₇⋅t₁₁, q₆⋅r₅⋅t₁₁, q₂⋅r₈⋅t₁₄, q₂⋅r₅⋅t₁₅, q₂⋅r₉⋅t₁₁, q₂
+⋅r₅⋅t₁₁], [1, 1, 1, 2, 1, 0, 2, 0])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 18</div>
+                    <div class="markdown-content"><h2>Expansion (in constituents)</h2></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 19</div>
+                    <div class="cell-source"><pre>LOT.traverseNCube(2)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[[0, 0], [0, 1], [1, 0], [1, 1]]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 20</div>
+                    <div class="cell-source"><pre>LOT.BooleanSubs(eq3,'p',999)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">             2                  2
+(-q₄⋅r₂ + s₄)  + (q₅⋅t₆ - r₃⋅t₇) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 21</div>
+                    <div class="cell-source"><pre>EXP,CON,FAC = LOT.BooleanExpansion(eq3, [T(),P()])</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 22</div>
+                    <div class="cell-source"><pre>EXP</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">       ⎛         2                2⎞                             2            
+p₆⋅t₁₀⋅⎝(q₅ - r₃)  + (-q₄⋅r₂ + s₄) ⎠ + p₆⋅(1 - t₁₀)⋅(-q₄⋅r₂ + s₄)  + t₁₀⋅(1 - 
+
+    ⎛         2                2⎞                                   2
+p₆)⋅⎝(q₅ - r₃)  + (-q₄⋅r₂ + s₄) ⎠ + (1 - p₆)⋅(1 - t₁₀)⋅(-q₄⋅r₂ + s₄) </pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 23</div>
+                    <div class="cell-source"><pre>CON</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">[(1 - p₆)⋅(1 - t₁₀), p₆⋅(1 - t₁₀), t₁₀⋅(1 - p₆), p₆⋅t₁₀]</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 24</div>
+                    <div class="cell-source"><pre>x.name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">'x'</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 25</div>
+                    <div class="cell-source"><pre>d = {type(sympy.Symbol):0, type(sympy.Function):0}</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 26</div>
+                    <div class="cell-source"><pre>#d.has_key(type(sympy.Symbol))
+type(sympy.Symbol) in d</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">True</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 27</div>
+                    <div class="cell-source"><pre>d['3'] = 3</pre></div>
+        
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 28</div>
+                    <div class="cell-source"><pre>d</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">{sympy.core.assumptions.ManagedProperties: 0,
+ sympy.core.function.FunctionClass: 0,
+ '3': 3}</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 29</div>
+                    <div class="markdown-content"><h1>Immortals Example</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 30</div>
+                    <div class="cell-source"><pre>eq = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+eq</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">-x₅ + x₄⋅y₄</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 31</div>
+                    <div class="cell-source"><pre>eq.args[1].args[1], eq.args[1].args[1].name</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(y, 'y_4')</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 32</div>
+                    <div class="cell-source"><pre>sol = sympy.solve(eq, LOT.BooleanSymbol(y,instance=4))
+sol</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">⎡x₅⎤
+⎢──⎥
+⎣x₄⎦</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 33</div>
+                    <div class="cell-source"><pre>LOT.BooleanExpansion(sol[0],[LOT.BooleanSymbol('x')])</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(nan, [x₇, x₆], [nan, 1])</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 34</div>
+                    <div class="cell-source"><pre>LOT.BooleanSubs(sol[0],LOT.BooleanSymbol('x'),0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">nan</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 35</div>
+                    <div class="cell-source"><pre>sympy.Rational(0,0),sympy.Rational(1,0)</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(nan, zoo)</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 36</div>
+                    <div class="cell-source"><pre>sol[0].func, sol[0].args</pre></div>
+        
+                    <div class="cell-output">
+                        <pre class="output-text">(sympy.core.mul.Mul, (1/x_4, x))</pre>
+                    </div>
+            
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 37</div>
+                    <div class="markdown-content"><h1>References</h1></div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 38</div>
+                    <div class="markdown-content">- misc notes<br>    - [to python3](https://stackoverflow.com/questions/34803467/unexpected-exception-name-basestring-is-not-defined-when-invoking-ansible2)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 39</div>
+                    <div class="markdown-content">- xxx<br>    - [WEB-00-xxx](https://docs.sympy.org/latest/modules/printing.html#module-sympy.printing.latex)<br>    - [WEB-01-xx](https://docs.sympy.org/latest/_modules/sympy/core/symbol.html)<br>    - [WEB-02](https://docs.sympy.org/latest/modules/functions/index.html)<br>    - [WEB-03](https://brian2.readthedocs.io/en/2.0a/developer/guidelines/representation.html)<br>    - [WEB-04](https://www.w3schools.com/python/ref_string_format.asp)<br>    - [WEB-05](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/dirfields.html)<br>    - [WEB-06](https://realpython.com/python-string-formatting/)<br>- about latex printing of objects<br>    - [web-01](https://www.asmeurer.com/sympy_doc/dev/modules/printing.html)<br>    - [web-02](https://afalaize.github.io/posts/170614_ulr_python/)<br>    - [web-03](http://matthewrocklin.com/blog/2019/07/04/html-repr)<br>    - [web-04](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/index.html)<br>    - [web-05](https://afalaize.github.io/pyphs/)<br>    - [xx](https://www.youtube.com/watch?v=ApWOpEeKYVE)    <br>    - [xx](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html)<br>    - [](https://ipython.org/ipython-doc/stable/config/integrating.html)<br>    - [LINK-00](https://ipython.readthedocs.io/en/stable/config/integrating.html)<br>    - [LINK-00](https://www.youtube.com/watch?v=ApWOpEeKYVE)<br>    - [LINK-00](http://jakevdp.github.io/blog/2013/12/19/a-d3-viewer-for-matplotlib/)<br>    - [LINK-00](https://switowski.com/blog/str-vs-repr)<br>    - [LINK-00](https://stackoverflow.com/questions/39116201/custom-printing-in-jupyter-notebook/39123380)<br>    - [LINK-00](https://docs.sympy.org/latest/modules/printing.html)<br>    - [xx-LINK-00](https://zulko.wordpress.com/2012/04/15/symbolic-matrix-differentiation-with-sympy/)<br>    - [xx-LINK-00](https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html)<br>    - [LINK-00](http://conference.scipy.org/proceedings/scipy2012/pdfs/geoffrey_poore.pdf)<br>    - [xx-LINK-00](https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html#latex-representations-with-sympy)<br>    - [LINK-00](https://mech.fsv.cvut.cz/~stransky/en/software/latexexpr/examples/)<br>    - [LINK-00](http://ctan.math.utah.edu/ctan/tex-archive/macros/latex/contrib/hybrid-latex/doc/hybrid.pdf)<br>    - [LINK-00](https://docs.sympy.org/latest/tutorial/printing.html)<br>    - [LINK-00](https://buildmedia.readthedocs.org/media/pdf/jupyter-notebook/master/jupyter-notebook.pdf)<br>    - [LINK-00](https://stackoverflow.com/questions/44443270/use-latex-symbols-in-sympy-expressions)<br>    - [xx-LINK-00](https://dpb.bitbucket.io/python-decorators-for-object-oriented-method-behaviors.html)<br>    - [LINK-00](https://cadabra.science/notebooks/ref_printing.html)<br>    - [LINK-00](https://doxdrum.wordpress.com/tag/sympy/)<br>- set ?    <br>    - [LINK-00](https://stackoverflow.com/questions/28909747/how-do-i-configure-mathjax-for-ipython-notebooks)<br>    - [LINK-00](https://github.com/sympy/sympy/wiki/Development-Tips)<br>    - [LINK-00](https://tk-21st.github.io/notes-on-jupyter-jekyll/)<br>    - [LINK-00](https://labs.quansight.org/blog/2019/04/whats-new-in-sympy-14/)<br>    - [LINK-00](http://issuehub.io/?label[]=printing.latex)<br>    - [xx-LINK-00](https://matthiasbussonnier.com/posts/29-JupyterCon-DisplayProtocol.ipynb.html))<br>    - [xx-LINK-00](https://www.stefaanlippens.net/jupyter-custom-d3-visualization.html))<br>    - [LINK-00](https://github.com/soxofaan/jupyter-playground/tree/master/jupyter-custom-d3-visualization)<br>    - [LINK-00](https://ep2019.europython.eu/media/conference/slides/cBeHNyZ-wait-ipython-can-do-that.pdf)<br>    - [LINK-00](https://switowski.com/blog/ipython-extensions-guide)<br>    - [LINK-00](https://stackoverflow.com/questions/41897551/how-do-i-print-a-sympy-variable-with-its-name-in-an-ipython-notebook)<br>- new vs init<br>    - [LINK-00](https://stackoverflow.com/questions/4859129/python-and-python-c-api-new-versus-init)<br>    - [LINK-00](https://spyhce.com/blog/understanding-new-and-init)<br>    - [LINK-00](https://jfine-python-classes.readthedocs.io/en/latest/call-a-class.html)<br>    - [LINK-00](https://stackoverflow.com/questions/674304/why-is-init-always-called-after-new)<br>    - [LINK-00](https://stackoverflow.com/questions/48709140/is-it-possible-to-construct-symbols-in-sympy-that-anticommute)<br>    - [LINK-00](http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf)<br>    - [LINK-00](https://docs.sympy.org/latest/modules/core.html)<br>    - [LINK-00](https://mattpap.github.io/scipy-2011-tutorial/html/basics.html)<br>    - [LINK-00](https://stackoverflow.com/questions/46021227/possible-to-add-descriptions-to-symbols-in-sympy)<br>    - [LINK-00](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/architecture.html)<br>    - [LINK-00](http://people.cs.uchicago.edu/~mrocklin/tempspace/sympystats.pdf)<br>    - [LINK-00](https://mzucker.github.io/2018/04/11/sympy-case-studies-part-2-derivatives.html    )<br>- magics<br>    - [LINK-00](https://ipython.readthedocs.io/en/stable/config/custommagics.html)<br>- widgets<br>    - [LINK-00](https://ipython-books.github.io/34-creating-custom-jupyter-notebook-widgets-in-python-html-and-javascript/)<br>    - [LINK-00](http://kazuar.github.io/jupyter-widget-tutorial/)<br>    - [LINK-00](http://www.xavierdupre.fr/app/jyquickhelper/helpsphinx/notebooks/custom_widget.html)<br>- unrelated<br>    - [LINK-00](https://pyvideo.org/pycon-italia-2018/bokeh-using-python-for-interactive-data-visualization.html)<br>    - [LINK-00](https://pyvideo.org/pydata-meetups/interactive-data-visualization-in-jupyter-notebook-using-bqplot.html)<br>    - [LINK-00](https://pyvideo.org/pycon-italia-2019/geospatial-analysis-with-python.html)<br>    - [LINK-00](https://pyvideo.org/euroscipy-2017/interactive-3d-visualization-in-jupyter-notebooks.html)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 40</div>
+                    <div class="markdown-content">- http://docs.sympy.org/latest/tutorial/manipulation.html<br>- https://stackoverflow.com/questions/40005073/disable-automatically-rationalizing-denominators-in-sympy<br>- [filtered substitution](http://docs.sympy.org/latest/modules/core.html)<br>- George Boole<br>    - [Gutenberg pdf](http://www.gutenberg.org/files/15114/15114-pdf.pdf?session_id=e54ff1934525ea0007f5c24c7bbeb6a730f3514d)<br>    - [Gutenberg Base](http://www.gutenberg.org/ebooks/15114)<br>- [decimal-to-bin-conversion](https://stackoverflow.com/questions/3528146/convert-decimal-to-binary-in-python)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 41</div>
+                    <div class="markdown-content">- [LINK-00](http://docs.sympy.org/latest/modules/core.html)<br>- [LINK-00](https://peerj.com/articles/cs-103.pdf)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.xreplace)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.replace)<br>- [LINK-00](http://docs.sympy.org/latest/tutorial/basic_operations.html)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html)<br>- [LINK-00](https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching)<br>- [LINK-00](https://stackoverflow.com/questions/13036336/set-of-all-possible-matches-in-sympy)<br>- [LINK-00](https://arxiv.org/pdf/1710.00077.pdf)<br>- [LINK-00](http://www.southampton.ac.uk/~feeg6002/lecturenotes/Lecture1_SymbolicMethods_Handout.pdf)<br>- [LINK-00](https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/SymPy.html)<br>- [LINK-00](https://trac.sagemath.org/ticket/22410)<br>- [LINK-00](https://github.com/sympy/sympy/blob/master/sympy/core/rules.py)<br>- [LINK-00](https://stackoverflow.com/questions/48754975/simplification-of-derivative-of-square-using-sympy)<br>- [LINK-00](http://matthewrocklin.com/blog/work/2012/11/01/Unification)<br>- [LINK-00](http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf)<br>- [LINK-00](http://www.asmeurer.com/sympy_doc/dev-py3k/tutorial/tutorial.en.html)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 42</div>
+                    <div class="markdown-content">- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.assumptions)<br>- [LINK-00](https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy)<br>- [LINK-00](http://docs.sympy.org/latest/modules/parsing.html)<br>- [LINK-00](https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy)<br>- [LINK-00](http://legacy.python.org/dev/peps/pep-0465/)<br>- [LINK-00](http://www.asmeurer.com/sympy_doc/dev-py3k/modules/printing.html)<br>- [LINK-00](https://www.jonathangross.de/files/IPCS2017/sympy.pdf)<br>- [LINK-00](http://docs.sympy.org/latest/modules/simplify/simplify.html)<br>- [LINK-00](http://docs.sympy.org/latest/modules/index.html)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.singleton)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.expr)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.power)<br>- [LINK-00](http://docs.sympy.org/latest/tutorial/gotchas.html)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.mul)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.add)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.containers)<br>- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.exprtools)<br>- [LINK-00](https://github.com/sympy/sympy/wiki/Automatic-Simplification)<br>- [LINK-00](https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions)<br>- [LINK-00](http://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution)<br>- [LINK-00](https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy)<br>- [LINK-00](http://docs.sympy.org/latest/tutorial/manipulation.html)<br>- [LINK-00](https://github.com/sympy/sympy/wiki/Quick-examples)<br>- [LINK-00](https://github.com/sympy/sympy/wiki/Tips)<br>- [LINK-00](https://stackoverflow.com/questions/14264431/expanding-algebraic-powers-in-python-sympy)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 43</div>
+                    <div class="markdown-content">- [LINK-00](https://eli.thegreenplace.net/2009/06/12/safely-using-destructors-in-python)<br>- [LINK-00](https://stackoverflow.com/questions/35539492/change-the-color-of-latex-output-in-ipython-jupyter)<br>- [LINK-00](https://oneau.wordpress.com/2011/12/25/latex-sympy/)<br>- [LINK-00](https://scaron.info/blog/solving-symbolic-equations-with-sympy.html)<br>- [LINK-00](https://scaron.info/research/humanoids-2017-pajon.html)<br>- [LINK-00](https://scaron.info/research/humanoids-2016.html)<br>- [LINK-00](https://scaron.info/blog/cmake-can-use-a-local-boost.html)<br>- [LINK-00](https://in.pycon.org/cfp/2017/proposals/computer-aided-algebra-system-cas-for-different-programming-languages-using-symengine-and-sympy~eXnob/)<br>- [LINK-00](https://github.com/python-cas/python-cas)<br>- [LINK-00](https://stackoverflow.com/questions/3501382/checking-whether-a-variable-is-an-integer-or-not)<br>- [LINK-00](https://sourceforge.net/projects/reduce-algebra/)<br>- [LINK-00](http://www.axiom-developer.org/axiom-website/videos.html)<br>- [LINK-00](http://reduce-algebra.sourceforge.net/documentation.php)<br>- [LINK-00](https://cadabra.science/tutorials.html)<br>- [LINK-00](https://codecov.io/github/symengine/symengine?branch=master)</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Markdown Cell 44</div>
+                    <div class="markdown-content">- dotprint<br>    - [LINK-00](https://docs.sympy.org/0.7.3/modules/printing.html#sympy.printing.dot.dotprint)<br>    - [LINK-00](https://github.com/jawher/markdown-dot)<br>    - [LINK-00](http://webgraphviz.com/)<br>    - [LINK-03](https://dreampuf.github.io/GraphvizOnline/#digraph%20G%20%7B%0A%0A%20%20subgraph%20cluster_0%20%7B%0A%20%20%20%20style%3Dfilled%3B%0A%20%20%20%20color%3Dlightgrey%3B%0A%20%20%20%20node%20%5Bstyle%3Dfilled%2Ccolor%3Dwhite%5D%3B%0A%20%20%20%20a0%20-%3E%20a1%20-%3E%20a2%20-%3E%20a3%3B%0A%20%20%20%20label%20%3D%20%22process%20%231%22%3B%0A%20%20%7D%0A%0A%20%20subgraph%20cluster_1%20%7B%0A%20%20%20%20node%20%5Bstyle%3Dfilled%5D%3B%0A%20%20%20%20b0%20-%3E%20b1%20-%3E%20b2%20-%3E%20b3%3B%0A%20%20%20%20label%20%3D%20%22process%20%232%22%3B%0A%20%20%20%20color%3Dblue%0A%20%20%7D%0A%20%20start%20-%3E%20a0%3B%0A%20%20start%20-%3E%20b0%3B%0A%20%20a1%20-%3E%20b3%3B%0A%20%20b2%20-%3E%20a3%3B%0A%20%20a3%20-%3E%20a0%3B%0A%20%20a3%20-%3E%20end%3B%0A%20%20b3%20-%3E%20end%3B%0A%0A%20%20start%20%5Bshape%3DMdiamond%5D%3B%0A%20%20end%20%5Bshape%3DMsquare%5D%3B%0A%7D)<br>    - [LINK-00](https://h1ros.github.io/posts/introduction-to-graphviz-in-jupyter-notebook/)<br>    - [LINK-00](https://graphviz.readthedocs.io/en/stable/manual.html)<br>    - [LINK-00](https://stackoverflow.com/questions/40295024/graphviz-source-not-rendering-in-jupyter-notebook)<br>    - [LINK-00](https://pypi.org/project/graphviz/)<br>    - [LINK-00](https://canvas.ucsc.edu/courses/1338/assignments/10773)<br>    - [LINK-00](https://graphviz.readthedocs.io/en/stable/manual.html)<br>    - [LINK-00](https://www.datacamp.com/community/tutorials/networkx-python-graph-tutorial)<br>    - [LINK-00](https://pycallgraph.readthedocs.io/en/master/)<br>    - [LINK-00](https://pydoit.org/)<br>    - [LINK-00](https://graphviz.gitlab.io/resources/    )<br>- simplification    <br>    - [LINK-00](https://docs.sympy.org/latest/modules/simplify/simplify.html)<br>    - [LINK-00](https://dokk.org/documentation/sympy/sympy-1.2rc1/_modules/sympy/simplify/powsimp/)<br>    - [LINK-00](https://stackoverflow.com/questions/50260111/custom-simplification-rules-in-sympy-in-a-pseudo-ringhttps://github.com/sympy/sympy/wiki/AutomaticSimplification)<br>    - [LINK-00](https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy?rq=1)<br>    - [LINK-00](https://docs.sympy.org/latest/modules/simplify/simplify.html#module-sympy.simplify.epathtools)<br>    - [LINK-00](https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions)<br>    - [LINK-00](https://github.com/sympy/sympy/wiki/Development-Tips)<br>    - [LINK-00](https://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution)<br>    - [LINK-00](https://docs.sympy.org/0.7.3/modules/core.html?highlight=replace#sympy.core.basic.Basic.replace)<br>    - [LINK-00](https://docs.sympy.org/0.7.3/modules/core.html?highlight=replace#sympy.core.basic.Basic.xreplace)<br>- call graph<br>    - [LINK-00](http://www.gnu.org/software/cflow/manual/cflow.html)<br>    - [LINK-00](https://stackoverflow.com/questions/517589/tools-to-get-a-pictorial-function-call-graph-of-code)<br>    - [LINK-00](https://marketplace.visualstudio.com/items?itemName=YaobinOuyang.CodeAtlas    )<br>    - [LINK-00](https://github.com/Microsoft/cmd-call-graph)<br>    - [LINK-00](https://kcachegrind.github.io/html/Shot4.html)<br>    - [LINK-00](https://github.com/magjac/d3-graphviz))</div>
+                </div>
+        
+                <div class="cell">
+                    <div class="cell-header">Code Cell 45</div>
+                    <div class="cell-source"><pre></pre></div>
+        
+                </div>
+        
+            </div>
+        </div>
+    </body>
+    </html>
+    

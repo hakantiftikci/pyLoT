@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lotgb"
+version = "0.1.0"
+description = "Laws of Thought - George Boole library"
+authors = [{name = "Hakan Tiftikci"}]
+requires-python = ">=3.7"
+dependencies = ["sympy"]
+
+[project.optional-dependencies]
+dev = ["jupyter", "pytest"]
+
+[tool.setuptools]
+py-modules = ["LOTGB"]

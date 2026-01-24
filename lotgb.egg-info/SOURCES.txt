@@ -1,0 +1,8 @@
+LOTGB.py
+pyproject.toml
+setup.py
+lotgb.egg-info/PKG-INFO
+lotgb.egg-info/SOURCES.txt
+lotgb.egg-info/dependency_links.txt
+lotgb.egg-info/requires.txt
+lotgb.egg-info/top_level.txt

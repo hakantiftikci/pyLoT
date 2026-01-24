@@ -1,0 +1,959 @@
+
+    <html>
+    <head>
+        <title>Notebook Diff</title>
+        <style>
+            body { font-family: monospace; background: #f5f5f5; margin: 20px; }
+            .diff { background: white; border: 1px solid #ccc; padding: 10px; }
+            .added { background: #d4edda; color: #155724; }
+            .removed { background: #f8d7da; color: #721c24; }
+            .context { background: #f9f9f9; }
+            .header { background: #e2e3e5; font-weight: bold; padding: 5px; }
+            pre { margin: 0; }
+            .line { padding: 2px 5px; }
+        </style>
+    </head>
+    <body>
+        <h1>Notebook Diff: move_LOT_GeorgeBoole-UseLib_CHECK2DECIDE.ipynb → move_LOT_GeorgeBoole-UseLib.ipynb</h1>
+        <div class="diff">
+    <div class="header">--- move_LOT_GeorgeBoole-UseLib_CHECK2DECIDE.ipynb</div>
+<div class="header">+++ move_LOT_GeorgeBoole-UseLib.ipynb</div>
+<div class="header">@@ -1,131 +1,46 @@</div>
+<div class="line removed">-=== Cell 0 (markdown) ===
+# Laws of Thought (by George Boole)
+
+- [xxx](https://docs.sympy.org/latest/modules/printing.html#module-sympy.printing.latex)
+- [xx](https://docs.sympy.org/latest/_modules/sympy/core/symbol.html)
+- [](https://docs.sympy.org/latest/modules/functions/index.html)
+- [](https://brian2.readthedocs.io/en/2.0a/developer/guidelines/representation.html)
+- [](https://www.w3schools.com/python/ref_string_format.asp)
+- [](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/dirfields.html)
+- [](https://realpython.com/python-string-formatting/)
+</div>
+<div class="line added">+=== Cell 0 (markdown) ===
+# Laws of Thought (by George Boole)
+</div>
+<div class="line context"> === Cell 1 (code) ===
+%load_ext autoreload
+</div>
+<div class="line context"> === Cell 2 (code) ===
+%autoreload 2
+</div>
+<div class="line context"> === Cell 3 (code) ===
+import sympy
+</div>
+<div class="line context"> === Cell 4 (code) ===
+sympy.init_printing(use_latex='mathjax')
+</div>
+<div class="line context"> === Cell 5 (code) ===
+from sympy.abc import x,y,z
+</div>
+<div class="line context"> === Cell 6 (code) ===
+import LOTGB as LOT
+</div>
+<div class="line removed">-=== Cell 7 (code) ===
+bs = 'q'
+LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs)
+</div>
+<div class="line removed">-=== Cell 8 (code) ===
+LOT.BooleanSymbol._verbose=0
+</div>
+<div class="line removed">-=== Cell 9 (code) ===
+X = LOT.BooleanSymbol('x',False)
+NX = LOT.BooleanSymbol('x',True)
+</div>
+<div class="line removed">-=== Cell 10 (code) ===
+X.negated, NX.negated
+</div>
+<div class="line removed">-=== Cell 11 (code) ===
+''.format?
+</div>
+<div class="line removed">-=== Cell 12 (code) ===
+''.format
+</div>
+<div class="line removed">-=== Cell 13 (code) ===
+''.format
+</div>
+<div class="line removed">-=== Cell 14 (code) ===
+r'\bar{{{SYM}}}'.format(SYM='QWE')
+</div>
+<div class="line removed">-=== Cell 15 (code) ===
+#X.negated = False#
+</div>
+<div class="line removed">-=== Cell 16 (code) ===
+X,NX
+</div>
+<div class="line removed">-=== Cell 17 (code) ===
+X._repr_latex_(),NX._repr_latex_()
+</div>
+<div class="line removed">-=== Cell 18 (code) ===
+#display?
+</div>
+<div class="line removed">-=== Cell 19 (code) ===
+X*X
+</div>
+<div class="line removed">-=== Cell 20 (code) ===
+(X*X).is_Mul
+</div>
+<div class="line removed">-=== Cell 21 (code) ===
+print( sympy.srepr(X*X) )
+</div>
+<div class="line removed">-=== Cell 22 (code) ===
+True ^ True, False ^ False,True ^ False,False ^ True
+</div>
+<div class="line removed">-=== Cell 23 (code) ===
+X**2
+</div>
+<div class="line removed">-=== Cell 24 (code) ===
+Q = (LOT.BooleanSymbol('z')+LOT.BooleanSymbol('w'))**2
+Q
+</div>
+<div class="line removed">-=== Cell 25 (code) ===
+sympy.srepr(Q)
+</div>
+<div class="line removed">-=== Cell 26 (code) ===
+Qe = Q.expand()
+Qe
+</div>
+<div class="line removed">-=== Cell 27 (code) ===
+sympy.powsimp(X*X)
+</div>
+<div class="line removed">-=== Cell 28 (code) ===
+Qe.args, Qe.func
+</div>
+<div class="line removed">-=== Cell 29 (code) ===
+Qe.atoms()
+</div>
+<div class="line removed">-=== Cell 30 (code) ===
+list(filter( lambda x : isinstance(x,LOT.BooleanSymbol), Qe.atoms()))
+</div>
+<div class="line removed">-=== Cell 31 (code) ===
+list(map( lambda x : x._basename, _))
+</div>
+<div class="line removed">-=== Cell 32 (code) ===
+Qe.combsimp()
+</div>
+<div class="line removed">-=== Cell 33 (code) ===
+Qe.is_Integer
+</div>
+<div class="line removed">-=== Cell 34 (code) ===
+X
+</div>
+<div class="line removed">-=== Cell 35 (code) ===
+print(X)
+</div>
+<div class="line removed">-=== Cell 36 (code) ===
+Z, notZ = LOT.BooleanSymbol('x'), LOT.BooleanSymbol('x',True)
+</div>
+<div class="line removed">-=== Cell 37 (code) ===
+Z,notZ
+</div>
+<div class="line removed">-=== Cell 38 (code) ===
+LOT.BooleanSymbol._getSlotForBasename('x')
+</div>
+<div class="line removed">-=== Cell 39 (code) ===
+#dir(X)
+</div>
+<div class="line removed">-=== Cell 40 (code) ===
+expr1 = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('x')
+expr1
+</div>
+<div class="line removed">-=== Cell 41 (code) ===
+X._getSlotForBasename('x'), LOT.BooleanSymbol._getSlotForBasename('x')
+</div>
+<div class="line removed">-=== Cell 42 (code) ===
+expr2 = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+expr2
+</div>
+<div class="line removed">-=== Cell 43 (code) ===
+Y0 = LOT.BooleanSymbol('y',instance=0)
+Y0
+</div>
+<div class="line removed">-=== Cell 44 (code) ===
+Y0._basename, Y0.name
+</div>
+<div class="line removed">-=== Cell 45 (code) ===
+expr2.has(Y0)
+</div>
+<div class="line removed">-=== Cell 46 (code) ===
+expr2.args,expr2.args[1].args,expr2.args[1].args[1]
+</div>
+<div class="line removed">-=== Cell 47 (code) ===
+Y0InExpr = expr2.args[1].args[1]
+Y0InExpr
+</div>
+<div class="line removed">-=== Cell 48 (code) ===
+Y0InExpr==Y0
+</div>
+<div class="line removed">-=== Cell 49 (code) ===
+Y0InExpr._basename,Y0InExpr.name,Y0._basename,Y0.name
+</div>
+<div class="line removed">-=== Cell 50 (code) ===
+sol = sympy.solve(expr2,Y0)
+sol
+</div>
+<div class="line removed">-=== Cell 51 (code) ===
+LOT.BooleanExpansion(sol[0], [LOT.BooleanSymbol('x')])
+</div>
+<div class="line removed">-=== Cell 52 (code) ===
+LOT.BooleanSubs(sol[0],'x',0)
+</div>
+<div class="line removed">-=== Cell 53 (code) ===
+sol[0].subs({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0})
+</div>
+<div class="line removed">-=== Cell 54 (code) ===
+sol[0].subs({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0},simultaneous=True)
+</div>
+<div class="line removed">-=== Cell 55 (code) ===
+sol[0].xreplace({LOT.BooleanSymbol('x',instance=0):0,LOT.BooleanSymbol('x',instance=1):0})
+</div>
+<div class="line removed">-=== Cell 56 (code) ===
+fraction = x/y
+fraction
+</div>
+<div class="line removed">-=== Cell 57 (code) ===
+fraction.subs({x:0,y:0}),fraction.subs({y:0,x:0})
+</div>
+<div class="line removed">-=== Cell 58 (code) ===
+(1/x).subs({x: 0})
+</div>
+<div class="line removed">-=== Cell 59 (code) ===
+(x/y).xreplace({x:0,y:0})
+</div>
+<div class="line removed">-=== Cell 60 (code) ===
+(x/y).subs({x:0,y:0},simultaneous=True)
+</div>
+<div class="line removed">-=== Cell 61 (code) ===
+(x/y).subs({x:0,y:0}), (x/x).subs({x:0}),sympy.Rational(0)/ sympy.Rational(0)
+</div>
+<div class="line removed">-=== Cell 62 (code) ===
+expr2
+</div>
+<div class="line removed">-=== Cell 63 (code) ===
+Y0.asIs()
+</div>
+<div class="line removed">-=== Cell 64 (code) ===
+expr2.replace(lambda s : LOT.BooleanClassSelector(s,'x'), lambda s : s.asIs())
+</div>
+<div class="line removed">-=== Cell 65 (code) ===
+sol[0].replace(lambda s : LOT.BooleanClassSelector(s,'x'), lambda s : s.asIs())
+</div>
+<div class="line removed">-=== Cell 66 (markdown) ===
+# Applications
+</div>
+<div class="line removed">-=== Cell 67 (markdown) ===
+# Ex.2 pp. 106-...
+
+
+Ex. 2. — Let us resume the symbolical expression of the definition of wealth employed in Chap, VII., viz.,
+
+            w = st {p + r (l − p)} ,
+            
+wherein, as before,
+
+            w = wealth,
+            s = things limited in supply,
+            t = things transferable,
+            p = things productive of pleasure,
+            r = things preventive of pain;
+            
+and suppose it required to determine hence the relation of things transferable and productive of pleasure, to the other elements of the definition, viz., wealth, things limited in supply, and things preventive of pain.
+</div>
+<div class="line removed">-=== Cell 68 (code) ===
+_sym = lambda x : LOT.BooleanSymbol(x, negate=False)
+_negsym = lambda x : LOT.BooleanSymbol(x, negate=True)
+</div>
+<div class="line removed">-=== Cell 69 (code) ===
+P = lambda : _sym('p')
+R = lambda : _sym('r')
+S = lambda : _sym('s')
+T = lambda : _sym('t')
+</div>
+<div class="line removed">-=== Cell 70 (code) ===
+W = lambda : _sym('w')
+Y = lambda : _sym('y')
+</div>
+<div class="line removed">-=== Cell 71 (code) ===
+W()-S()*T()
+</div>
+<div class="line removed">-=== Cell 72 (code) ===
+#eq1 = W() - ( S()*T()*(P()+R()*(1-P())) )
+eq1 = W() - ( S()*T()*(P()+R()*_negsym('p')) )
+eq2 = Y() - T()*P()
+eq1,eq2
+</div>
+<div class="line removed">-=== Cell 73 (code) ===
+eq3 = eq1**2+eq2**2
+eq3
+</div>
+<div class="line removed">-=== Cell 74 (code) ===
+eq3.expand()
+</div>
+<div class="line removed">-=== Cell 75 (code) ===
+eq3_ = eq3.expand().combsimp()
+eq3_
+</div>
+<div class="line removed">-=== Cell 76 (code) ===
+eq1Sqr = eq1**2
+eq1Sqr
+</div>
+<div class="line removed">-=== Cell 77 (code) ===
+eq1Sqr_ = eq1Sqr.expand().combsimp()
+eq1Sqr_
+</div>
+<div class="line removed">-=== Cell 78 (code) ===
+LOT.BooleanExpansion(eq3_, [T(),P()])
+</div>
+<div class="line removed">-=== Cell 79 (markdown) ===
+---
+
+```
+(w + s − 2ws + 1 − y) t p 
+(w + sr − 2wsr + y)   t (1 − p) 
+(w + y)               (1 − t) p 
+(w + y)               (1 − t) (1 − p)
+```
+
+---
+
+</div>
+<div class="line removed">-=== Cell 80 (code) ===
+LOT.UnifySymbols(eq3,[S(),T()])
+</div>
+<div class="line removed">-=== Cell 81 (code) ===
+LOT.UnifySymbols(eq3,[P(),R(),S(),T(),Y(),W()],False)
+</div>
+<div class="line removed">-=== Cell 82 (code) ===
+eq3.replace(lambda x : LOT.BooleanClassSelector(x,'s'), lambda x : x.asIs())
+</div>
+<div class="line removed">-=== Cell 83 (markdown) ===
+## Ex.2 pp.96-
+
+ Let us take the following Propositions of Elementary Geometry:
+ 
+    1st. Similar figures consist of all whose corresponding angles are equal, and whose corresponding sides are proportional.
+    2nd. Triangles whose corresponding angles are equal have their corresponding sides proportional, and vice versa.
+
+To represent these premises, let us make
+
+    s = similar.
+    t = triangles.
+    q = having corresponding angles equal.
+    r = having corresponding sides proportional.
+    
+    
+Then the premises are expressed by the following equations:
+
+    s = q r
+    t q = t r
+</div>
+<div class="line removed">-=== Cell 84 (code) ===
+S = lambda : LOT.BooleanSymbol('s')
+Q = lambda : LOT.BooleanSymbol('q')
+R = lambda : LOT.BooleanSymbol('r')
+T = lambda : LOT.BooleanSymbol('t')
+</div>
+<div class="line removed">-=== Cell 85 (code) ===
+eq1 = S()-Q()*R()
+eq2 = T()*Q()-T()*R()
+eq1,eq2
+</div>
+<div class="line removed">-=== Cell 86 (code) ===
+eq3 = eq1**2+eq2**2
+eq3
+</div>
+<div class="line removed">-=== Cell 87 (code) ===
+eq3_ = eq3.expand().combsimp()
+eq3_
+</div>
+<div class="line removed">-=== Cell 88 (code) ===
+Ssol = sympy.solve( LOT.UnifySymbols(eq3_,[S()]), S().asIs())
+Ssol
+</div>
+<div class="line removed">-=== Cell 89 (code) ===
+LOT.BooleanExpansion(1-Ssol[0], [Q(),T(),R()])
+</div>
+<div class="line removed">-=== Cell 90 (markdown) ===
+## Expansion (in constituents)
+</div>
+<div class="line removed">-=== Cell 91 (code) ===
+LOT.traverseNCube(2)
+</div>
+<div class="line removed">-=== Cell 92 (code) ===
+LOT.BooleanSubs(eq3,'p',999)
+</div>
+<div class="line removed">-=== Cell 93 (code) ===
+EXP,CON,FAC = LOT.BooleanExpansion(eq3, [T(),P()])
+</div>
+<div class="line removed">-=== Cell 94 (code) ===
+EXP
+</div>
+<div class="line removed">-=== Cell 95 (code) ===
+CON
+</div>
+<div class="line removed">-=== Cell 96 (code) ===
+x.name
+</div>
+<div class="line removed">-=== Cell 97 (code) ===
+d = {type(sympy.Symbol):0, type(sympy.Function):0}
+</div>
+<div class="line removed">-=== Cell 98 (code) ===
+#d.has_key(type(sympy.Symbol))
+type(sympy.Symbol) in d
+</div>
+<div class="line removed">-=== Cell 99 (code) ===
+d['3'] = 3
+</div>
+<div class="line removed">-=== Cell 100 (code) ===
+d
+</div>
+<div class="line removed">-=== Cell 101 (markdown) ===
+# Immortals Example
+</div>
+<div class="line removed">-=== Cell 102 (code) ===
+eq = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+eq
+</div>
+<div class="line removed">-=== Cell 103 (code) ===
+eq.args[1].args[1], eq.args[1].args[1].name
+</div>
+<div class="line removed">-=== Cell 104 (code) ===
+sol = sympy.solve(eq, LOT.BooleanSymbol(y,instance=4))
+sol
+</div>
+<div class="line removed">-=== Cell 105 (code) ===
+LOT.BooleanExpansion(sol[0],[LOT.BooleanSymbol('x')])
+</div>
+<div class="line removed">-=== Cell 106 (code) ===
+LOT.BooleanSubs(sol[0],LOT.BooleanSymbol('x'),0)
+</div>
+<div class="line removed">-=== Cell 107 (code) ===
+sympy.Rational(0,0),sympy.Rational(1,0)
+</div>
+<div class="line removed">-=== Cell 108 (code) ===
+sol[0].func, sol[0].args
+</div>
+<div class="line removed">-=== Cell 109 (markdown) ===
+# Satisfiability
+</div>
+<div class="line removed">-=== Cell 110 (markdown) ===
+http://0a.io/boolean-satisfiability-problem-or-sat-in-5-minutes/
+
+Is $d∨(a∧b∧(c∨d∧¬a))$ satisfiable?
+</div>
+<div class="line removed">-=== Cell 111 (code) ===
+S_ = LOT.BooleanSymbol
+</div>
+<div class="line removed">-=== Cell 112 (code) ===
+expr = S_('d')+( S_('a')* S_('b')*( S_('c')+ S_('d')*(1- S_('a'))))
+expr
+</div>
+<div class="line removed">-=== Cell 113 (code) ===
+exprSAT = expr-1
+exprSAT
+</div>
+<div class="line removed">-=== Cell 114 (code) ===
+exprSAT_ex,exprSAT_con,exprSAT_fac = LOT.BooleanExpansion(exprSAT,[S_('a'),S_('b'),S_('c'),S_('d')],True)
+</div>
+<div class="line removed">-=== Cell 115 (code) ===
+exprSAT_fac
+</div>
+<div class="line removed">-=== Cell 116 (code) ===
+len(exprSAT_con),len(exprSAT_fac)
+</div>
+<div class="line removed">-=== Cell 117 (code) ===
+exprSAT_con[1],exprSAT_con[3]
+
+</div>
+<div class="line removed">-=== Cell 118 (code) ===
+exprSAT = (expr-1)**2
+exprSAT = exprSAT.expand().combsimp()
+exprSAT
+</div>
+<div class="line removed">-=== Cell 119 (code) ===
+exprSAT_ex,exprSAT_con,exprSAT_fac = LOT.BooleanExpansion(exprSAT,[S_('a'),S_('b'),S_('c'),S_('d')])
+</div>
+<div class="line removed">-=== Cell 120 (code) ===
+exprSAT_fac
+</div>
+<div class="line removed">-=== Cell 121 (code) ===
+exprSAT_con[0],exprSAT_con[2]
+</div>
+<div class="line removed">-=== Cell 122 (code) ===
+for i in range(len(exprSAT_fac)):
+    if exprSAT_fac[i]==0:
+        print "-"*25
+        print exprSAT_fac[i], "&lt;-&gt;", exprSAT_con[i]
+</div>
+<div class="line removed">-=== Cell 123 (code) ===
+for i in range(len(exprSAT_fac)):
+    if exprSAT_fac[i]&lt;&gt;0:
+        print "-"*25
+        print exprSAT_fac[i], "&lt;-&gt;", exprSAT_con[i]
+</div>
+<div class="line removed">-=== Cell 124 (markdown) ===
+# References
+</div>
+<div class="line removed">-=== Cell 125 (markdown) ===
+- misc notes
+    - [to python3](https://stackoverflow.com/questions/34803467/unexpected-exception-name-basestring-is-not-defined-when-invoking-ansible2)
+</div>
+<div class="line removed">-=== Cell 126 (markdown) ===
+- about latex printing of objects
+    - [web-01](https://www.asmeurer.com/sympy_doc/dev/modules/printing.html)
+    - [web-02](https://afalaize.github.io/posts/170614_ulr_python/)
+    - [web-03](http://matthewrocklin.com/blog/2019/07/04/html-repr)
+    - [web-04](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/index.html)
+    - [web-05](https://afalaize.github.io/pyphs/)
+    - [xx](https://www.youtube.com/watch?v=ApWOpEeKYVE)    
+    - [xx](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html)
+    - [](https://ipython.org/ipython-doc/stable/config/integrating.html)
+    https://ipython.readthedocs.io/en/stable/config/integrating.html
+    https://www.youtube.com/watch?v=ApWOpEeKYVE
+    http://jakevdp.github.io/blog/2013/12/19/a-d3-viewer-for-matplotlib/
+    https://switowski.com/blog/str-vs-repr
+    https://stackoverflow.com/questions/39116201/custom-printing-in-jupyter-notebook/39123380
+    https://docs.sympy.org/latest/modules/printing.html
+    xx https://zulko.wordpress.com/2012/04/15/symbolic-matrix-differentiation-with-sympy/
+    xx https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html
+    http://conference.scipy.org/proceedings/scipy2012/pdfs/geoffrey_poore.pdf
+    xx https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html#latex-representations-with-sympy
+    https://mech.fsv.cvut.cz/~stransky/en/software/latexexpr/examples/
+    http://ctan.math.utah.edu/ctan/tex-archive/macros/latex/contrib/hybrid-latex/doc/hybrid.pdf
+    https://docs.sympy.org/latest/tutorial/printing.html
+    https://buildmedia.readthedocs.org/media/pdf/jupyter-notebook/master/jupyter-notebook.pdf
+    https://stackoverflow.com/questions/44443270/use-latex-symbols-in-sympy-expressions
+    xx https://dpb.bitbucket.io/python-decorators-for-object-oriented-method-behaviors.html
+    https://cadabra.science/notebooks/ref_printing.html
+    - https://doxdrum.wordpress.com/tag/sympy/
+    
+    https://stackoverflow.com/questions/28909747/how-do-i-configure-mathjax-for-ipython-notebooks
+    https://github.com/sympy/sympy/wiki/Development-Tips
+    https://tk-21st.github.io/notes-on-jupyter-jekyll/
+    https://labs.quansight.org/blog/2019/04/whats-new-in-sympy-14/
+    http://issuehub.io/?label[]=printing.latex
+    [xx](https://matthiasbussonnier.com/posts/29-JupyterCon-DisplayProtocol.ipynb.html)
+    [xx](https://www.stefaanlippens.net/jupyter-custom-d3-visualization.html)
+        - https://github.com/soxofaan/jupyter-playground/tree/master/jupyter-custom-d3-visualization
+    - https://ep2019.europython.eu/media/conference/slides/cBeHNyZ-wait-ipython-can-do-that.pdf
+    - https://switowski.com/blog/ipython-extensions-guide
+    -https://stackoverflow.com/questions/41897551/how-do-i-print-a-sympy-variable-with-its-name-in-an-ipython-notebook
+    
+- new vs init
+    -https://stackoverflow.com/questions/4859129/python-and-python-c-api-new-versus-init
+    - https://spyhce.com/blog/understanding-new-and-init
+    - https://jfine-python-classes.readthedocs.io/en/latest/call-a-class.html
+    - https://stackoverflow.com/questions/674304/why-is-init-always-called-after-new
+    - https://stackoverflow.com/questions/48709140/is-it-possible-to-construct-symbols-in-sympy-that-anticommute
+    - http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf
+    -https://docs.sympy.org/latest/modules/core.html
+    -https://mattpap.github.io/scipy-2011-tutorial/html/basics.html
+    - https://stackoverflow.com/questions/46021227/possible-to-add-descriptions-to-symbols-in-sympy
+    -http://www.cfm.brown.edu/people/dobrush/am33/SymPy/architecture.html
+    -http://people.cs.uchicago.edu/~mrocklin/tempspace/sympystats.pdf
+    
+    https://mzucker.github.io/2018/04/11/sympy-case-studies-part-2-derivatives.html
+    
+- magics
+    - https://ipython.readthedocs.io/en/stable/config/custommagics.html
+    
+- widgets
+    -https://ipython-books.github.io/34-creating-custom-jupyter-notebook-widgets-in-python-html-and-javascript/
+    - http://kazuar.github.io/jupyter-widget-tutorial/
+    - http://www.xavierdupre.fr/app/jyquickhelper/helpsphinx/notebooks/custom_widget.html
+    
+- unrelated
+    -https://pyvideo.org/pycon-italia-2018/bokeh-using-python-for-interactive-data-visualization.html
+    -https://pyvideo.org/pydata-meetups/interactive-data-visualization-in-jupyter-notebook-using-bqplot.html
+    - https://pyvideo.org/pycon-italia-2019/geospatial-analysis-with-python.html
+    - https://pyvideo.org/euroscipy-2017/interactive-3d-visualization-in-jupyter-notebooks.html
+</div>
+<div class="line removed">-=== Cell 127 (markdown) ===
+- http://docs.sympy.org/latest/tutorial/manipulation.html
+- https://stackoverflow.com/questions/40005073/disable-automatically-rationalizing-denominators-in-sympy
+- [filtered substitution](http://docs.sympy.org/latest/modules/core.html)
+- George Boole
+    - [Gutenberg pdf](http://www.gutenberg.org/files/15114/15114-pdf.pdf?session_id=e54ff1934525ea0007f5c24c7bbeb6a730f3514d)
+    - [Gutenberg Base](http://www.gutenberg.org/ebooks/15114)
+- [decimal-to-bin-conversion](https://stackoverflow.com/questions/3528146/convert-decimal-to-binary-in-python)
+</div>
+<div class="line removed">-=== Cell 128 (markdown) ===
+http://docs.sympy.org/latest/modules/core.html
+https://peerj.com/articles/cs-103.pdf
+http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.xreplace
+http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.replace
+http://docs.sympy.org/latest/tutorial/basic_operations.html
+http://docs.sympy.org/latest/modules/core.html
+https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching
+https://stackoverflow.com/questions/13036336/set-of-all-possible-matches-in-sympy
+https://arxiv.org/pdf/1710.00077.pdf
+http://www.southampton.ac.uk/~feeg6002/lecturenotes/Lecture1_SymbolicMethods_Handout.pdf
+https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/SymPy.html
+https://trac.sagemath.org/ticket/22410
+https://github.com/sympy/sympy/blob/master/sympy/core/rules.py
+https://stackoverflow.com/questions/48754975/simplification-of-derivative-of-square-using-sympy
+http://matthewrocklin.com/blog/work/2012/11/01/Unification
+http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf
+http://www.asmeurer.com/sympy_doc/dev-py3k/tutorial/tutorial.en.html
+</div>
+<div class="line removed">-=== Cell 129 (markdown) ===
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.assumptions
+https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy
+http://docs.sympy.org/latest/modules/parsing.html
+https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy
+http://legacy.python.org/dev/peps/pep-0465/
+http://www.asmeurer.com/sympy_doc/dev-py3k/modules/printing.html
+https://www.jonathangross.de/files/IPCS2017/sympy.pdf
+http://docs.sympy.org/latest/modules/simplify/simplify.html
+http://docs.sympy.org/latest/modules/index.html
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.singleton
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.expr
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.power
+http://docs.sympy.org/latest/tutorial/gotchas.html
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.mul
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.add
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.containers
+http://docs.sympy.org/latest/modules/core.html#module-sympy.core.exprtools
+https://github.com/sympy/sympy/wiki/Automatic-Simplification
+https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions
+http://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution
+https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy
+http://docs.sympy.org/latest/tutorial/manipulation.html
+https://github.com/sympy/sympy/wiki/Quick-examples
+https://github.com/sympy/sympy/wiki/Tips
+https://stackoverflow.com/questions/14264431/expanding-algebraic-powers-in-python-sympy
+</div>
+<div class="line removed">-=== Cell 130 (markdown) ===
+https://eli.thegreenplace.net/2009/06/12/safely-using-destructors-in-python
+https://stackoverflow.com/questions/35539492/change-the-color-of-latex-output-in-ipython-jupyter
+https://oneau.wordpress.com/2011/12/25/latex-sympy/
+https://scaron.info/blog/solving-symbolic-equations-with-sympy.html
+https://scaron.info/research/humanoids-2017-pajon.html
+https://scaron.info/research/humanoids-2016.html
+https://scaron.info/blog/cmake-can-use-a-local-boost.html
+https://in.pycon.org/cfp/2017/proposals/computer-aided-algebra-system-cas-for-different-programming-languages-using-symengine-and-sympy~eXnob/
+https://github.com/python-cas/python-cas
+https://stackoverflow.com/questions/3501382/checking-whether-a-variable-is-an-integer-or-not
+https://sourceforge.net/projects/reduce-algebra/
+http://www.axiom-developer.org/axiom-website/videos.html
+http://reduce-algebra.sourceforge.net/documentation.php
+https://cadabra.science/tutorials.html
+https://codecov.io/github/symengine/symengine?branch=master
+</div>
+<div class="line added">+=== Cell 7 (markdown) ===
+# Basic Behaviour and Basic Simplification (development)
+</div>
+<div class="line added">+=== Cell 8 (code) ===
+# create 4 instances of symbol
+bs = 'q'
+LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs),LOT.BooleanSymbol(bs)
+</div>
+<div class="line added">+=== Cell 9 (markdown) ===
+# Applications
+</div>
+<div class="line added">+=== Cell 10 (markdown) ===
+## Ex.2 pp.96-
+
+ Let us take the following Propositions of Elementary Geometry:
+ 
+    1st. Similar figures consist of all whose corresponding angles are equal, and whose corresponding sides are proportional.
+    2nd. Triangles whose corresponding angles are equal have their corresponding sides proportional, and vice versa.
+
+To represent these premises, let us make
+
+    s = similar.
+    t = triangles.
+    q = having corresponding angles equal.
+    r = having corresponding sides proportional.
+    
+    
+Then the premises are expressed by the following equations:
+
+    s = q r
+    t q = t r
+</div>
+<div class="line added">+=== Cell 11 (code) ===
+S = lambda : LOT.BooleanSymbol('s')
+Q = lambda : LOT.BooleanSymbol('q')
+R = lambda : LOT.BooleanSymbol('r')
+T = lambda : LOT.BooleanSymbol('t')
+</div>
+<div class="line added">+=== Cell 12 (code) ===
+eq1 = S()-Q()*R()
+eq2 = T()*Q()-T()*R()
+eq1,eq2
+</div>
+<div class="line added">+=== Cell 13 (code) ===
+eq3 = eq1**2+eq2**2
+eq3
+</div>
+<div class="line added">+=== Cell 14 (code) ===
+eq3_ = eq3.expand().combsimp()
+eq3_
+</div>
+<div class="line added">+=== Cell 15 (code) ===
+eq3_ = productSimplification(eq3_)
+eq3_
+</div>
+<div class="line added">+=== Cell 16 (code) ===
+Ssol = sympy.solve( LOT.UnifySymbols(eq3_,[S()]), S().asIs())
+Ssol
+</div>
+<div class="line added">+=== Cell 17 (code) ===
+LOT.BooleanExpansion(1-Ssol[0], [Q(),T(),R()])
+</div>
+<div class="line added">+=== Cell 18 (markdown) ===
+## Expansion (in constituents)
+</div>
+<div class="line added">+=== Cell 19 (code) ===
+LOT.traverseNCube(2)
+</div>
+<div class="line added">+=== Cell 20 (code) ===
+LOT.BooleanSubs(eq3,'p',999)
+</div>
+<div class="line added">+=== Cell 21 (code) ===
+EXP,CON,FAC = LOT.BooleanExpansion(eq3, [T(),P()])
+</div>
+<div class="line added">+=== Cell 22 (code) ===
+EXP
+</div>
+<div class="line added">+=== Cell 23 (code) ===
+CON
+</div>
+<div class="line added">+=== Cell 24 (code) ===
+x.name
+</div>
+<div class="line added">+=== Cell 25 (code) ===
+d = {type(sympy.Symbol):0, type(sympy.Function):0}
+</div>
+<div class="line added">+=== Cell 26 (code) ===
+#d.has_key(type(sympy.Symbol))
+type(sympy.Symbol) in d
+</div>
+<div class="line added">+=== Cell 27 (code) ===
+d['3'] = 3
+</div>
+<div class="line added">+=== Cell 28 (code) ===
+d
+</div>
+<div class="line added">+=== Cell 29 (markdown) ===
+# Immortals Example
+</div>
+<div class="line added">+=== Cell 30 (code) ===
+eq = LOT.BooleanSymbol('x')*LOT.BooleanSymbol('y')-LOT.BooleanSymbol('x')
+eq
+</div>
+<div class="line added">+=== Cell 31 (code) ===
+eq.args[1].args[1], eq.args[1].args[1].name
+</div>
+<div class="line added">+=== Cell 32 (code) ===
+sol = sympy.solve(eq, LOT.BooleanSymbol(y,instance=4))
+sol
+</div>
+<div class="line added">+=== Cell 33 (code) ===
+LOT.BooleanExpansion(sol[0],[LOT.BooleanSymbol('x')])
+</div>
+<div class="line added">+=== Cell 34 (code) ===
+LOT.BooleanSubs(sol[0],LOT.BooleanSymbol('x'),0)
+</div>
+<div class="line added">+=== Cell 35 (code) ===
+sympy.Rational(0,0),sympy.Rational(1,0)
+</div>
+<div class="line added">+=== Cell 36 (code) ===
+sol[0].func, sol[0].args
+</div>
+<div class="line added">+=== Cell 37 (markdown) ===
+# References
+</div>
+<div class="line added">+=== Cell 38 (markdown) ===
+- misc notes
+    - [to python3](https://stackoverflow.com/questions/34803467/unexpected-exception-name-basestring-is-not-defined-when-invoking-ansible2)
+</div>
+<div class="line added">+=== Cell 39 (markdown) ===
+- xxx
+    - [WEB-00-xxx](https://docs.sympy.org/latest/modules/printing.html#module-sympy.printing.latex)
+    - [WEB-01-xx](https://docs.sympy.org/latest/_modules/sympy/core/symbol.html)
+    - [WEB-02](https://docs.sympy.org/latest/modules/functions/index.html)
+    - [WEB-03](https://brian2.readthedocs.io/en/2.0a/developer/guidelines/representation.html)
+    - [WEB-04](https://www.w3schools.com/python/ref_string_format.asp)
+    - [WEB-05](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/dirfields.html)
+    - [WEB-06](https://realpython.com/python-string-formatting/)
+- about latex printing of objects
+    - [web-01](https://www.asmeurer.com/sympy_doc/dev/modules/printing.html)
+    - [web-02](https://afalaize.github.io/posts/170614_ulr_python/)
+    - [web-03](http://matthewrocklin.com/blog/2019/07/04/html-repr)
+    - [web-04](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/index.html)
+    - [web-05](https://afalaize.github.io/pyphs/)
+    - [xx](https://www.youtube.com/watch?v=ApWOpEeKYVE)    
+    - [xx](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html)
+    - [](https://ipython.org/ipython-doc/stable/config/integrating.html)
+    - [LINK-00](https://ipython.readthedocs.io/en/stable/config/integrating.html)
+    - [LINK-00](https://www.youtube.com/watch?v=ApWOpEeKYVE)
+    - [LINK-00](http://jakevdp.github.io/blog/2013/12/19/a-d3-viewer-for-matplotlib/)
+    - [LINK-00](https://switowski.com/blog/str-vs-repr)
+    - [LINK-00](https://stackoverflow.com/questions/39116201/custom-printing-in-jupyter-notebook/39123380)
+    - [LINK-00](https://docs.sympy.org/latest/modules/printing.html)
+    - [xx-LINK-00](https://zulko.wordpress.com/2012/04/15/symbolic-matrix-differentiation-with-sympy/)
+    - [xx-LINK-00](https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html)
+    - [LINK-00](http://conference.scipy.org/proceedings/scipy2012/pdfs/geoffrey_poore.pdf)
+    - [xx-LINK-00](https://brian2.readthedocs.io/en/stable/developer/guidelines/representation.html#latex-representations-with-sympy)
+    - [LINK-00](https://mech.fsv.cvut.cz/~stransky/en/software/latexexpr/examples/)
+    - [LINK-00](http://ctan.math.utah.edu/ctan/tex-archive/macros/latex/contrib/hybrid-latex/doc/hybrid.pdf)
+    - [LINK-00](https://docs.sympy.org/latest/tutorial/printing.html)
+    - [LINK-00](https://buildmedia.readthedocs.org/media/pdf/jupyter-notebook/master/jupyter-notebook.pdf)
+    - [LINK-00](https://stackoverflow.com/questions/44443270/use-latex-symbols-in-sympy-expressions)
+    - [xx-LINK-00](https://dpb.bitbucket.io/python-decorators-for-object-oriented-method-behaviors.html)
+    - [LINK-00](https://cadabra.science/notebooks/ref_printing.html)
+    - [LINK-00](https://doxdrum.wordpress.com/tag/sympy/)
+- set ?    
+    - [LINK-00](https://stackoverflow.com/questions/28909747/how-do-i-configure-mathjax-for-ipython-notebooks)
+    - [LINK-00](https://github.com/sympy/sympy/wiki/Development-Tips)
+    - [LINK-00](https://tk-21st.github.io/notes-on-jupyter-jekyll/)
+    - [LINK-00](https://labs.quansight.org/blog/2019/04/whats-new-in-sympy-14/)
+    - [LINK-00](http://issuehub.io/?label[]=printing.latex)
+    - [xx-LINK-00](https://matthiasbussonnier.com/posts/29-JupyterCon-DisplayProtocol.ipynb.html))
+    - [xx-LINK-00](https://www.stefaanlippens.net/jupyter-custom-d3-visualization.html))
+    - [LINK-00](https://github.com/soxofaan/jupyter-playground/tree/master/jupyter-custom-d3-visualization)
+    - [LINK-00](https://ep2019.europython.eu/media/conference/slides/cBeHNyZ-wait-ipython-can-do-that.pdf)
+    - [LINK-00](https://switowski.com/blog/ipython-extensions-guide)
+    - [LINK-00](https://stackoverflow.com/questions/41897551/how-do-i-print-a-sympy-variable-with-its-name-in-an-ipython-notebook)
+- new vs init
+    - [LINK-00](https://stackoverflow.com/questions/4859129/python-and-python-c-api-new-versus-init)
+    - [LINK-00](https://spyhce.com/blog/understanding-new-and-init)
+    - [LINK-00](https://jfine-python-classes.readthedocs.io/en/latest/call-a-class.html)
+    - [LINK-00](https://stackoverflow.com/questions/674304/why-is-init-always-called-after-new)
+    - [LINK-00](https://stackoverflow.com/questions/48709140/is-it-possible-to-construct-symbols-in-sympy-that-anticommute)
+    - [LINK-00](http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf)
+    - [LINK-00](https://docs.sympy.org/latest/modules/core.html)
+    - [LINK-00](https://mattpap.github.io/scipy-2011-tutorial/html/basics.html)
+    - [LINK-00](https://stackoverflow.com/questions/46021227/possible-to-add-descriptions-to-symbols-in-sympy)
+    - [LINK-00](http://www.cfm.brown.edu/people/dobrush/am33/SymPy/architecture.html)
+    - [LINK-00](http://people.cs.uchicago.edu/~mrocklin/tempspace/sympystats.pdf)
+    - [LINK-00](https://mzucker.github.io/2018/04/11/sympy-case-studies-part-2-derivatives.html    )
+- magics
+    - [LINK-00](https://ipython.readthedocs.io/en/stable/config/custommagics.html)
+- widgets
+    - [LINK-00](https://ipython-books.github.io/34-creating-custom-jupyter-notebook-widgets-in-python-html-and-javascript/)
+    - [LINK-00](http://kazuar.github.io/jupyter-widget-tutorial/)
+    - [LINK-00](http://www.xavierdupre.fr/app/jyquickhelper/helpsphinx/notebooks/custom_widget.html)
+- unrelated
+    - [LINK-00](https://pyvideo.org/pycon-italia-2018/bokeh-using-python-for-interactive-data-visualization.html)
+    - [LINK-00](https://pyvideo.org/pydata-meetups/interactive-data-visualization-in-jupyter-notebook-using-bqplot.html)
+    - [LINK-00](https://pyvideo.org/pycon-italia-2019/geospatial-analysis-with-python.html)
+    - [LINK-00](https://pyvideo.org/euroscipy-2017/interactive-3d-visualization-in-jupyter-notebooks.html)
+</div>
+<div class="line added">+=== Cell 40 (markdown) ===
+- http://docs.sympy.org/latest/tutorial/manipulation.html
+- https://stackoverflow.com/questions/40005073/disable-automatically-rationalizing-denominators-in-sympy
+- [filtered substitution](http://docs.sympy.org/latest/modules/core.html)
+- George Boole
+    - [Gutenberg pdf](http://www.gutenberg.org/files/15114/15114-pdf.pdf?session_id=e54ff1934525ea0007f5c24c7bbeb6a730f3514d)
+    - [Gutenberg Base](http://www.gutenberg.org/ebooks/15114)
+- [decimal-to-bin-conversion](https://stackoverflow.com/questions/3528146/convert-decimal-to-binary-in-python)
+</div>
+<div class="line added">+=== Cell 41 (markdown) ===
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html)
+- [LINK-00](https://peerj.com/articles/cs-103.pdf)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.xreplace)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#sympy.core.basic.Basic.replace)
+- [LINK-00](http://docs.sympy.org/latest/tutorial/basic_operations.html)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html)
+- [LINK-00](https://github.com/sympy/sympy/wiki/Proposal-for-a-new-pattern-matching)
+- [LINK-00](https://stackoverflow.com/questions/13036336/set-of-all-possible-matches-in-sympy)
+- [LINK-00](https://arxiv.org/pdf/1710.00077.pdf)
+- [LINK-00](http://www.southampton.ac.uk/~feeg6002/lecturenotes/Lecture1_SymbolicMethods_Handout.pdf)
+- [LINK-00](https://ipfs.io/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/SymPy.html)
+- [LINK-00](https://trac.sagemath.org/ticket/22410)
+- [LINK-00](https://github.com/sympy/sympy/blob/master/sympy/core/rules.py)
+- [LINK-00](https://stackoverflow.com/questions/48754975/simplification-of-derivative-of-square-using-sympy)
+- [LINK-00](http://matthewrocklin.com/blog/work/2012/11/01/Unification)
+- [LINK-00](http://conference.scipy.org/proceedings/scipy2011/pdfs/dewing.pdf)
+- [LINK-00](http://www.asmeurer.com/sympy_doc/dev-py3k/tutorial/tutorial.en.html)
+</div>
+<div class="line added">+=== Cell 42 (markdown) ===
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.assumptions)
+- [LINK-00](https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy)
+- [LINK-00](http://docs.sympy.org/latest/modules/parsing.html)
+- [LINK-00](https://stackoverflow.com/questions/38763772/overriding-the-division-operator-when-lambdifying-symbolic-expressions-in-sympy)
+- [LINK-00](http://legacy.python.org/dev/peps/pep-0465/)
+- [LINK-00](http://www.asmeurer.com/sympy_doc/dev-py3k/modules/printing.html)
+- [LINK-00](https://www.jonathangross.de/files/IPCS2017/sympy.pdf)
+- [LINK-00](http://docs.sympy.org/latest/modules/simplify/simplify.html)
+- [LINK-00](http://docs.sympy.org/latest/modules/index.html)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.singleton)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.expr)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.power)
+- [LINK-00](http://docs.sympy.org/latest/tutorial/gotchas.html)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.mul)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.add)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.containers)
+- [LINK-00](http://docs.sympy.org/latest/modules/core.html#module-sympy.core.exprtools)
+- [LINK-00](https://github.com/sympy/sympy/wiki/Automatic-Simplification)
+- [LINK-00](https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions)
+- [LINK-00](http://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution)
+- [LINK-00](https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy)
+- [LINK-00](http://docs.sympy.org/latest/tutorial/manipulation.html)
+- [LINK-00](https://github.com/sympy/sympy/wiki/Quick-examples)
+- [LINK-00](https://github.com/sympy/sympy/wiki/Tips)
+- [LINK-00](https://stackoverflow.com/questions/14264431/expanding-algebraic-powers-in-python-sympy)
+</div>
+<div class="line added">+=== Cell 43 (markdown) ===
+- [LINK-00](https://eli.thegreenplace.net/2009/06/12/safely-using-destructors-in-python)
+- [LINK-00](https://stackoverflow.com/questions/35539492/change-the-color-of-latex-output-in-ipython-jupyter)
+- [LINK-00](https://oneau.wordpress.com/2011/12/25/latex-sympy/)
+- [LINK-00](https://scaron.info/blog/solving-symbolic-equations-with-sympy.html)
+- [LINK-00](https://scaron.info/research/humanoids-2017-pajon.html)
+- [LINK-00](https://scaron.info/research/humanoids-2016.html)
+- [LINK-00](https://scaron.info/blog/cmake-can-use-a-local-boost.html)
+- [LINK-00](https://in.pycon.org/cfp/2017/proposals/computer-aided-algebra-system-cas-for-different-programming-languages-using-symengine-and-sympy~eXnob/)
+- [LINK-00](https://github.com/python-cas/python-cas)
+- [LINK-00](https://stackoverflow.com/questions/3501382/checking-whether-a-variable-is-an-integer-or-not)
+- [LINK-00](https://sourceforge.net/projects/reduce-algebra/)
+- [LINK-00](http://www.axiom-developer.org/axiom-website/videos.html)
+- [LINK-00](http://reduce-algebra.sourceforge.net/documentation.php)
+- [LINK-00](https://cadabra.science/tutorials.html)
+- [LINK-00](https://codecov.io/github/symengine/symengine?branch=master)
+</div>
+<div class="line added">+=== Cell 44 (markdown) ===
+- dotprint
+    - [LINK-00](https://docs.sympy.org/0.7.3/modules/printing.html#sympy.printing.dot.dotprint)
+    - [LINK-00](https://github.com/jawher/markdown-dot)
+    - [LINK-00](http://webgraphviz.com/)
+    - [LINK-03](https://dreampuf.github.io/GraphvizOnline/#digraph%20G%20%7B%0A%0A%20%20subgraph%20cluster_0%20%7B%0A%20%20%20%20style%3Dfilled%3B%0A%20%20%20%20color%3Dlightgrey%3B%0A%20%20%20%20node%20%5Bstyle%3Dfilled%2Ccolor%3Dwhite%5D%3B%0A%20%20%20%20a0%20-%3E%20a1%20-%3E%20a2%20-%3E%20a3%3B%0A%20%20%20%20label%20%3D%20%22process%20%231%22%3B%0A%20%20%7D%0A%0A%20%20subgraph%20cluster_1%20%7B%0A%20%20%20%20node%20%5Bstyle%3Dfilled%5D%3B%0A%20%20%20%20b0%20-%3E%20b1%20-%3E%20b2%20-%3E%20b3%3B%0A%20%20%20%20label%20%3D%20%22process%20%232%22%3B%0A%20%20%20%20color%3Dblue%0A%20%20%7D%0A%20%20start%20-%3E%20a0%3B%0A%20%20start%20-%3E%20b0%3B%0A%20%20a1%20-%3E%20b3%3B%0A%20%20b2%20-%3E%20a3%3B%0A%20%20a3%20-%3E%20a0%3B%0A%20%20a3%20-%3E%20end%3B%0A%20%20b3%20-%3E%20end%3B%0A%0A%20%20start%20%5Bshape%3DMdiamond%5D%3B%0A%20%20end%20%5Bshape%3DMsquare%5D%3B%0A%7D)
+    - [LINK-00](https://h1ros.github.io/posts/introduction-to-graphviz-in-jupyter-notebook/)
+    - [LINK-00](https://graphviz.readthedocs.io/en/stable/manual.html)
+    - [LINK-00](https://stackoverflow.com/questions/40295024/graphviz-source-not-rendering-in-jupyter-notebook)
+    - [LINK-00](https://pypi.org/project/graphviz/)
+    - [LINK-00](https://canvas.ucsc.edu/courses/1338/assignments/10773)
+    - [LINK-00](https://graphviz.readthedocs.io/en/stable/manual.html)
+    - [LINK-00](https://www.datacamp.com/community/tutorials/networkx-python-graph-tutorial)
+    - [LINK-00](https://pycallgraph.readthedocs.io/en/master/)
+    - [LINK-00](https://pydoit.org/)
+    - [LINK-00](https://graphviz.gitlab.io/resources/    )
+- simplification    
+    - [LINK-00](https://docs.sympy.org/latest/modules/simplify/simplify.html)
+    - [LINK-00](https://dokk.org/documentation/sympy/sympy-1.2rc1/_modules/sympy/simplify/powsimp/)
+    - [LINK-00](https://stackoverflow.com/questions/50260111/custom-simplification-rules-in-sympy-in-a-pseudo-ringhttps://github.com/sympy/sympy/wiki/AutomaticSimplification)
+    - [LINK-00](https://mathematica.stackexchange.com/questions/84701/is-there-a-function-equivalent-to-rewrite-function-in-sympy?rq=1)
+    - [LINK-00](https://docs.sympy.org/latest/modules/simplify/simplify.html#module-sympy.simplify.epathtools)
+    - [LINK-00](https://stackoverflow.com/questions/18011162/sympy-simplification-substitution-using-known-patterns-or-sub-expressions)
+    - [LINK-00](https://github.com/sympy/sympy/wiki/Development-Tips)
+    - [LINK-00](https://docs.sympy.org/0.7.3/tutorial/basic_operations.html#substitution)
+    - [LINK-00](https://docs.sympy.org/0.7.3/modules/core.html?highlight=replace#sympy.core.basic.Basic.replace)
+    - [LINK-00](https://docs.sympy.org/0.7.3/modules/core.html?highlight=replace#sympy.core.basic.Basic.xreplace)
+- call graph
+    - [LINK-00](http://www.gnu.org/software/cflow/manual/cflow.html)
+    - [LINK-00](https://stackoverflow.com/questions/517589/tools-to-get-a-pictorial-function-call-graph-of-code)
+    - [LINK-00](https://marketplace.visualstudio.com/items?itemName=YaobinOuyang.CodeAtlas    )
+    - [LINK-00](https://github.com/Microsoft/cmd-call-graph)
+    - [LINK-00](https://kcachegrind.github.io/html/Shot4.html)
+    - [LINK-00](https://github.com/magjac/d3-graphviz))
+</div>
+<div class="line added">+=== Cell 45 (code) ===
+
+</div>
+
+        </div>
+    </body>
+    </html>
+    

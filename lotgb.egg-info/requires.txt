@@ -1,0 +1,5 @@
+sympy
+
+[dev]
+jupyter
+pytest
