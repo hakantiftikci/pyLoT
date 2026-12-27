@@ -1,17 +1,26 @@
 [build-system]
-requires = ["setuptools>=45", "wheel"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "lotgb"
-version = "0.1.0"
-description = "Laws of Thought - George Boole library"
+version = "0.2.0"
+description = "syncLOT — George Boole's Laws of Thought in Python"
+readme = "README.md"
+license = {file = "LICENSE"}
 authors = [{name = "Hakan Tiftikci"}]
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 dependencies = ["sympy"]
 
 [project.optional-dependencies]
 dev = ["jupyter", "pytest"]
 
 [tool.setuptools]
-py-modules = ["LOTGB"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["discarded", "archive", "development", "examples", "references", ".git"]

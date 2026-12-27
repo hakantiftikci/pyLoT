@@ -1,5 +1,0 @@
-sympy
-
-[dev]
-jupyter
-pytest
