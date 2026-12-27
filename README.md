@@ -39,6 +39,17 @@ pip install -e ".[dev]"
 
 Requires Python >= 3.10 and `sympy`. No Graphviz, `dot2tex`, or LaTeX installation is required for the core library or the inline SVG AST renderer.
 
+## Example Notebooks (`examples/`)
+
+Converted, pre-executed notebooks using the new `lotgb` framework (with MathJax equations, HTML constituent tables, and pure-Python inline SVG AST trees) sit alongside the original notebooks for easy comparison:
+
+- [00_Template_lotgb.ipynb](examples/00_Template_lotgb.ipynb) — starter template
+- [01_Mortals_lotgb.ipynb](examples/01_Mortals_lotgb.ipynb) — Ch. VI §10 & Ch. VII §10 Ex. 1 (*"All men are mortal"*, eliminating `v`, solving `x = y/y`, showing internal indices)
+- [02_CleanBeasts_lotgb.ipynb](examples/02_CleanBeasts_lotgb.ipynb) — Ch. VI §6–8 (Forms I, II, and III, `1/0 = zoo` and `0/0 = nan`)
+- [03_AdditionOperator_lotgb.ipynb](examples/03_AdditionOperator_lotgb.ipynb) — Ch. II §11 & Ch. VI §11 (coefficient `2` producing disjointness $xy = 0$)
+- [04_Wealth_lotgb.ipynb](examples/04_Wealth_lotgb.ipynb) — Ch. VII §12 & Ch. IX §7 Ex. 2 (step-by-step Ch. VIII/IX derivation + direct `deduce_compound_class`)
+- [05_Satisfiability_lotgb.ipynb](examples/05_Satisfiability_lotgb.ipynb) — Boolean SAT via Form I (`interpret_eq_zero`) + HTML truth tables
+
 ## Quick Example: Mortals (Ch. VI §10)
 
 ```python

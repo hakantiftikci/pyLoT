@@ -7,6 +7,13 @@ from .abbreviation import (
     deduce_compound_class,
 )
 from .ast_svg import ExpressionSVG, expression_to_svg
+from .cascade import (
+    CascadeNode,
+    CascadeResult,
+    cascade_expand,
+    cascade_to_svg,
+    compare_cascade_strategies,
+)
 from .elimination import eliminate
 from .expansion import BooleanExpansion, ExpansionResult, expand_boolean, traverseNCube
 from .html_utils import BooleanExpansionToHTMLTable
@@ -30,6 +37,7 @@ from .symbols import (
     BooleanSymbol,
     IndefiniteBooleanSymbol,
     UnifySymbols,
+    boolean_subs_many,
     recreateSymbols,
     unique_basenames,
 )
@@ -44,6 +52,7 @@ __all__ = [
     "AllSymbols",
     "unique_basenames",
     "BooleanSubs",
+    "boolean_subs_many",
     "UnifySymbols",
     "recreateSymbols",
     # Simplification (Ch. II)
@@ -76,4 +85,10 @@ __all__ = [
     "BooleanExpansionToHTMLTable",
     "ExpressionSVG",
     "expression_to_svg",
+    # Cascade expansion (Ch. V Prop. I / SAT decision trees)
+    "CascadeNode",
+    "CascadeResult",
+    "cascade_expand",
+    "cascade_to_svg",
+    "compare_cascade_strategies",
 ]
