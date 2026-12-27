@@ -1,3 +1,4 @@
+LICENSE
 LOTGB.py
 pyproject.toml
 setup.py
@@ -6,3 +7,10 @@ lotgb.egg-info/SOURCES.txt
 lotgb.egg-info/dependency_links.txt
 lotgb.egg-info/requires.txt
 lotgb.egg-info/top_level.txt
+showast/__init__.py
+showast/asts.py
+showast/rendering/__init__.py
+showast/rendering/graphviz.py
+showast/rendering/nltk.py
+showast/util/__init__.py
+showast/util/contextmanagers.py

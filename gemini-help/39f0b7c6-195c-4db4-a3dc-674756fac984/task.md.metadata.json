@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Set up mirroring of AI artifacts to the `gemini-help` folder.\n- Create the `gemini-help` directory in the repository.\n- Migrate previous conversation artifacts to the new location.\n- Initialize current conversation artifacts in the new location.\n- Document the mirroring workflow.",
+  "updatedAt": "2026-01-31T13:24:32.692365600Z"
+}

@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Implementation plan for refactoring TikZ rendering logic into a standalone package named `exprTreeRendering`. This involves moving core functions from `test/generatedByAI.py` to the root, setting up an `__init__.py`, and updating tests/demos to use the new package import.",
+  "updatedAt": "2026-01-31T13:08:25.354998900Z",
+  "version": "5"
+}

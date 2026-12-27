@@ -1,0 +1,6 @@
+# AI Artifact Mirroring Task
+
+- [/] Create `gemini-help` directory in `syncLOT` <!-- id: 0 -->
+- [/] Migrate artifacts from conversation `33fd4ff0-8f21-4c9e-b2a0-180b91be362f` <!-- id: 1 -->
+- [ ] Initialize artifacts for current conversation `39f0b7c6-195c-4db4-a3dc-674756fac984` <!-- id: 2 -->
+- [ ] Create a workflow file to ensure future artifacts are mirrored <!-- id: 3 -->

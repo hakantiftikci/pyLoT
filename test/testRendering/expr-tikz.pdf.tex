@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{3pt}
+\PreviewEnvironment{tikzpicture}
+\usetikzlibrary{backgrounds,shapes,arrows.meta}
+\tikzset{every node/.append style={rectangle,draw=black,rounded corners,fill=blue!6,inner sep=3pt,font=\sffamily\small}}
+\tikzset{background rectangle/.style={fill=none}}
+
+\begin{document}\pagestyle{empty}
+\begin{preview}
+
+\begin{tikzpicture}[>=latex,line join=bevel,,show background rectangle]
+%%
+\node (Add{Mul{Integer{-1}+ BooleanSymbol{'x_1'}}+ Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}}_{}) at (135.0bp,162.0bp) [draw=black,ellipse] {Add};
+  \node (Mul{Integer{-1}+ BooleanSymbol{'x_1'}}_{0+}) at (99.0bp,90.0bp) [draw=black,ellipse] {Mul};
+  \node (Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}_{1+}) at (171.0bp,90.0bp) [draw=black,ellipse] {Mul};
+  \node (Integer{-1}_{0+ 0}) at (27.0bp,18.0bp) [draw=black,ellipse] {-1};
+  \node (BooleanSymbol{'x_1'}_{0+ 1}) at (99.0bp,18.0bp) [draw=black,ellipse] {x};
+  \node (BooleanSymbol{'x_0'}_{1+ 0}) at (171.0bp,18.0bp) [draw=black,ellipse] {x};
+  \node (BooleanSymbol{'y_0'}_{1+ 1}) at (243.0bp,18.0bp) [draw=black,ellipse] {y};
+  \draw [->] (Add{Mul{Integer{-1}+ BooleanSymbol{'x_1'}}+ Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}}_{}) ..controls (122.42bp,136.55bp) and (117.19bp,126.37bp)  .. (Mul{Integer{-1}+ BooleanSymbol{'x_1'}}_{0+});
+  \draw [->] (Add{Mul{Integer{-1}+ BooleanSymbol{'x_1'}}+ Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}}_{}) ..controls (147.58bp,136.55bp) and (152.81bp,126.37bp)  .. (Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}_{1+});
+  \draw [->] (Mul{Integer{-1}+ BooleanSymbol{'x_1'}}_{0+}) ..controls (74.235bp,64.923bp) and (61.139bp,52.19bp)  .. (Integer{-1}_{0+ 0});
+  \draw [->] (Mul{Integer{-1}+ BooleanSymbol{'x_1'}}_{0+}) ..controls (99.0bp,64.407bp) and (99.0bp,55.726bp)  .. (BooleanSymbol{'x_1'}_{0+ 1});
+  \draw [->] (Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}_{1+}) ..controls (171.0bp,64.407bp) and (171.0bp,55.726bp)  .. (BooleanSymbol{'x_0'}_{1+ 0});
+  \draw [->] (Mul{BooleanSymbol{'x_0'}+ BooleanSymbol{'y_0'}}_{1+}) ..controls (195.77bp,64.923bp) and (208.86bp,52.19bp)  .. (BooleanSymbol{'y_0'}_{1+ 1});
+%
+\end{tikzpicture}
+
+\end{preview}
+
+\end{document}

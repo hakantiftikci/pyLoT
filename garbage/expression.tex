@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta}
+\tikzset{every node/.append style={rectangle,draw=black,rounded corners,fill=blue!6,inner sep=3pt,font=\sffamily\small}}
+
+\begin{document}\pagestyle{empty}
+
+\begin{tikzpicture}[>=latex,line join=bevel,]
+%%
+\node (Mul{Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}+ Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}}_{}) at (135.0bp,234.0bp) [draw=black,ellipse] {Mul};
+  \node (Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}_{0+}) at (99.0bp,162.0bp) [draw=black,ellipse] {Pow};
+  \node (Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}_{1+}) at (171.0bp,162.0bp) [draw=black,ellipse] {Add};
+  \node (Add{Integer{-1}+ Symbol{'x'}}_{0+ 0}) at (27.0bp,90.0bp) [draw=black,ellipse] {Add};
+  \node (Integer{-1}_{0+ 1}) at (99.0bp,90.0bp) [draw=black,ellipse] {-1};
+  \node (Integer{-1}_{0+ 0+ 0}) at (27.0bp,18.0bp) [draw=black,ellipse] {-1};
+  \node (Symbol{'x'}_{0+ 0+ 1}) at (99.0bp,18.0bp) [draw=black,ellipse] {x};
+  \node (Symbol{'y'}_{1+ 0}) at (171.0bp,90.0bp) [draw=black,ellipse] {y};
+  \node (Pow{Symbol{'x'}+ Integer{2}}_{1+ 1}) at (243.0bp,90.0bp) [draw=black,ellipse] {Pow};
+  \node (Symbol{'x'}_{1+ 1+ 0}) at (207.0bp,18.0bp) [draw=black,ellipse] {x};
+  \node (Integer{2}_{1+ 1+ 1}) at (279.0bp,18.0bp) [draw=black,ellipse] {2};
+  \draw [->] (Mul{Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}+ Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}}_{}) ..controls (122.42bp,208.55bp) and (117.19bp,198.37bp)  .. (Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}_{0+});
+  \draw [->] (Mul{Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}+ Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}}_{}) ..controls (147.58bp,208.55bp) and (152.81bp,198.37bp)  .. (Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}_{1+});
+  \draw [->] (Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}_{0+}) ..controls (74.235bp,136.92bp) and (61.139bp,124.19bp)  .. (Add{Integer{-1}+ Symbol{'x'}}_{0+ 0});
+  \draw [->] (Pow{Add{Integer{-1}+ Symbol{'x'}}+ Integer{-1}}_{0+}) ..controls (99.0bp,136.41bp) and (99.0bp,127.73bp)  .. (Integer{-1}_{0+ 1});
+  \draw [->] (Add{Integer{-1}+ Symbol{'x'}}_{0+ 0}) ..controls (27.0bp,64.407bp) and (27.0bp,55.726bp)  .. (Integer{-1}_{0+ 0+ 0});
+  \draw [->] (Add{Integer{-1}+ Symbol{'x'}}_{0+ 0}) ..controls (51.765bp,64.923bp) and (64.861bp,52.19bp)  .. (Symbol{'x'}_{0+ 0+ 1});
+  \draw [->] (Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}_{1+}) ..controls (171.0bp,136.41bp) and (171.0bp,127.73bp)  .. (Symbol{'y'}_{1+ 0});
+  \draw [->] (Add{Symbol{'y'}+ Pow{Symbol{'x'}+ Integer{2}}}_{1+}) ..controls (195.77bp,136.92bp) and (208.86bp,124.19bp)  .. (Pow{Symbol{'x'}+ Integer{2}}_{1+ 1});
+  \draw [->] (Pow{Symbol{'x'}+ Integer{2}}_{1+ 1}) ..controls (230.34bp,64.391bp) and (225.29bp,54.567bp)  .. (Symbol{'x'}_{1+ 1+ 0});
+  \draw [->] (Pow{Symbol{'x'}+ Integer{2}}_{1+ 1}) ..controls (255.66bp,64.391bp) and (260.71bp,54.567bp)  .. (Integer{2}_{1+ 1+ 1});
+%
+\end{tikzpicture}
+
+\end{document}
