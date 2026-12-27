@@ -88,6 +88,10 @@ print(interpret_solution(y_sol, [w(), s(), r()]))
 pytest -v
 ```
 
+## AI Assistance
+
+The 2026-12-27 audit, repository tidy-up, `src/lotgb/` refactor, bug fixes, Ch. VI–IX additions, inline SVG AST renderer, and pytest suite were completed with Gemini (Antigravity) assistance. See [GEMINI-ANTIGRAVITY-ASSISTANCE.md](GEMINI-ANTIGRAVITY-ASSISTANCE.md) for a concise summary, along with [THEORY-TO-CODE.md](THEORY-TO-CODE.md), [ASSESS.md](ASSESS.md), [PLAN.md](PLAN.md), and [TASK.md](TASK.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
