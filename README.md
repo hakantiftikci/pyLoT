@@ -1,4 +1,4 @@
-# syncLOT
+# pyLoT
 
 A Python / SymPy implementation of George Boole's symbolic logic from *An Investigation of the Laws of Thought* (1854).
 
