@@ -1,4 +1,4 @@
-cff-version: 0.1.0
+cff-version: 1.2.0
 message: "If you use this software, please cite it."
 title: "pyLoT: A Python Library for Boolean Algebra of Logical Operations"
 authors:
