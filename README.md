@@ -49,6 +49,7 @@ Converted, pre-executed notebooks using the new `lotgb` framework (with MathJax 
 - [03_AdditionOperator_lotgb.ipynb](examples/03_AdditionOperator_lotgb.ipynb) — Ch. II §11 & Ch. VI §11 (coefficient `2` producing disjointness $xy = 0$)
 - [04_Wealth_lotgb.ipynb](examples/04_Wealth_lotgb.ipynb) — Ch. VII §12 & Ch. IX §7 Ex. 2 (step-by-step Ch. VIII/IX derivation + direct `deduce_compound_class`)
 - [05_Satisfiability_lotgb.ipynb](examples/05_Satisfiability_lotgb.ipynb) — Boolean SAT via Form I (`interpret_eq_zero`) + HTML truth tables
+- [06_CascadeExpansion_SAT_lotgb.ipynb](examples/06_CascadeExpansion_SAT_lotgb.ipynb) — cascaded one-variable-at-a-time expansion (Ch. V Prop. I), DPLL heuristics, short-circuiting, and inline SVG decision trees
 
 ## Quick Example: Mortals (Ch. VI §10)
 
