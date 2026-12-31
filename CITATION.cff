@@ -4,7 +4,7 @@ title: "pyLoT: A Python Library for Boolean Algebra of Logical Operations"
 authors:
   - given-names: Hakan
     family-names: Tiftikci
-    orcid: https://orcid.org/0000-0001-7258-914X
+    orcid: 'https://orcid.org/0000-0001-7258-914X'          
 version: 0.1.0
 date-released: "2026-12-30"
-license: BSD-3-Clause
+license: BSD-3-Clause  
